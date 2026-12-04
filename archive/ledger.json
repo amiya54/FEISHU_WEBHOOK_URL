@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-11-23",
+ "updated": "2026-12-04",
  "issues": [
   {
    "date": "2026-10-21",
@@ -5202,6 +5202,406 @@
     "new": 2,
     "pool": 6,
     "closed": 7
+   }
+  },
+  {
+   "date": "2026-12-04",
+   "items": 55,
+   "events": [
+    {
+     "cite": 1,
+     "title": "Can IMO member states salvage shipping’s climate goals as progress stalls? - American Journal of Transportation",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOdjdEd1EtdXlyVjhpVUU4RGJycVVJLTNhMk1IaElkeEVBRDlYQ1NMRENhMHNfLU0wY04tTVRyVUlIa3VwaW95cV80ZWU1a2JLTGtuSjJFQk1SczVuS0NyN0M0Q2FlZUY4NFNlMHNwZDIzbUd2VE41aVdWZG42VUtKMUxKeElSUGhtd3FkZWhfTElyVG16bDNqbmgzRUtTSUk?oc=5",
+     "src": "GN · IMO与净零框架",
+     "stage": "other"
+    },
+    {
+     "cite": 2,
+     "title": "IMO Secretary-General seeks UN Security Council support to protect seafarers and shipping lanes",
+     "url": "https://www.hellenicshippingnews.com/imo-secretary-general-seeks-un-security-council-support-to-protect-seafarers-and-shipping-lanes/",
+     "src": "Hellenic Shipping News",
+     "stage": "other"
+    },
+    {
+     "cite": 3,
+     "title": "Pacific warns IMO against weakening shipping climate framework - Islands Business",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNTUhCZFVFeFFVeGNpTC1rRVd5SU5qN2t2T3Z2eEFGODdKN1VXaXNxZEstcUdUcV9VVElVSnZnMGZNc1hqdDk5c0t1MW9hR2s4MjUwYjU3bXB6bm9lZnZlVUtCdGtpRnNlUUp1VFhIeko2Z0VkOHFrdVJTWEFZV2U4aG9pcW9ROU51SDE3d3ZMRHFpVnFHMWJpdDVlRzktRzNmbi13Sg?oc=5",
+     "src": "GN · IMO与净零框架",
+     "stage": "other"
+    },
+    {
+     "cite": 4,
+     "title": "IMO climate talks go backwards as petrostates tighten their grip",
+     "url": "https://splash247.com/imo-climate-talks-go-backwards-as-petrostates-tighten-their-grip/",
+     "src": "Splash 247",
+     "stage": "other"
+    },
+    {
+     "cite": 5,
+     "title": "US Threatens Shipping Sanctions Over Global Carbon Tax Proposal",
+     "url": "https://www.marinelink.com/news/us-threatens-shipping-sanctions-global-544788",
+     "src": "MarineLink",
+     "stage": "planned"
+    },
+    {
+     "cite": 6,
+     "title": "Iran Tells IMO US Blockade Raises Risk and Delays Pollution Response",
+     "url": "https://maritime-executive.com/article/iran-tells-imo-us-blockade-raises-risk-and-delays-pollution-response",
+     "src": "The Maritime Executive",
+     "stage": "other"
+    },
+    {
+     "cite": 7,
+     "title": "Congress strikes down California’s $2.3bn at-berth emissions mandate",
+     "url": "https://www.seatrade-maritime.com/regulations/congress-strikes-down-california-s-2-3bn-at-berth-emissions-mandate",
+     "src": "Seatrade Maritime",
+     "stage": "policy"
+    },
+    {
+     "cite": 8,
+     "title": "Nationwide Tugboat Strike Starts in France to Defend Cabotage Regulation",
+     "url": "https://maritime-executive.com/article/nationwide-tugboat-strike-starts-in-france-to-defend-cabotage-regulation",
+     "src": "The Maritime Executive",
+     "stage": "operating"
+    },
+    {
+     "cite": 9,
+     "title": "Global Shipping Carbon Tax in Jeopardy as London Talks Stall",
+     "url": "https://gcaptain.com/global-shipping-carbon-tax-in-jeopardy-as-london-talks-stall/",
+     "src": "gCaptain",
+     "stage": "other"
+    },
+    {
+     "cite": 10,
+     "title": "IMO again delays decision on global shipping decarbonization rules - DatamarNews",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQYWgtU0FYeGZEYmFmYlo3VzdpZkdhUXNwOV9yWHJEQllHajByUGdBRzg1XzhpWEVIOENvTmxNTmpuVkNHMWRDb3drUVdpVDRpN3RTRHVvZEJEUGp4blp4ZWxINmJLX0lvWWhKY3paclltRTJJOUZaeUluQlEwcVdGbHpON0psU1BDSG5tTzdQb0J3RWJkWmI0TnBrd3lFZFRkSmc?oc=5",
+     "src": "GN · IMO与净零框架",
+     "stage": "policy"
+    },
+    {
+     "cite": 11,
+     "title": "FMC Launches Enforcement Action Against MSC and ZIM Over Undisclosed Shipping Agreement",
+     "url": "https://gcaptain.com/fmc-launches-enforcement-action-against-msc-and-zim-over-undisclosed-shipping-agreement/",
+     "src": "gCaptain",
+     "stage": "operating"
+    },
+    {
+     "cite": 12,
+     "title": "MEPC 85: ‘Another delay must be avoided,’ says Everllence",
+     "url": "https://ship.energy/policy/mepc-85-another-delay-must-be-avoided-says-everllence/",
+     "src": "Bunkerspot",
+     "stage": "other"
+    },
+    {
+     "cite": 13,
+     "title": "IMO deadlock raises risk of fragmented global shipping emissions rules - DAILY TIMES Nigeria",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNUFdRNndPVnlpMmFIdU9mMlMyOGlYU3lLZGNtbXZZMEpMbTQxQmszVmNDMXFZV2tpbGR2WGRFTWhYT3lyUzR5LWZMVG40NHhkLUZEajlFSjA3UXBXdzZXV2M1UXlscXFQdzVxOXRaTUc3S1VWU1hmb1V1SDFUREtwNHZoaDh2Y1NOWHVUZHNGNlhKVnVLdnNtbk9CT2w?oc=5",
+     "src": "GN · IMO决议与生效",
+     "stage": "policy"
+    },
+    {
+     "cite": 14,
+     "title": "IMO Net-Zero Framework Faces Major Overhaul as Climate Talks Stall Again - gCaptain",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOc2RxQUJVS3cycHZva3RZXzV6ZVJIdEFEeV9jWW9ralhMOTdPZ3VoUFpQQkpvZ18zeXNib1BoOThkSnQweGIyQnZSZ29KVVoycnZZdDVMaDBWbktwM0U0MUd2RUZEOFVvM1A5RGhpbElGdjRDQnpuQTU2VzNxRXl0dER1bGs4M0JMSHZtNmhSMUU2LXd5dmVGeHFR?oc=5",
+     "src": "GN · IMO与净零框架",
+     "stage": "other"
+    },
+    {
+     "cite": 15,
+     "title": "Shipping's net-zero rules shelved again as countries fail to agree - Oceanographic Magazine",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOSUR4SFh0STBaN25pX3Q3bDRlc0FvaUx4Q3N2MG5VMVRxNW5NdjB1SmQ2VUtGNE0yS0kwLUZoLVVyTVg4a2loYzFQV0FjVkFVMEttVHVLaEFuY0NCRGh6NkF5d2RicWRDd2lJUkpxcE9nVG1ONzVSemFzOVJxZzR2Y2NJWmVLakhseS0tYVdVU3NGeXZPLWJKejVod2c5R0E5TnJKOEc2TE0?oc=5",
+     "src": "GN · IMO与净零框架",
+     "stage": "policy"
+    },
+    {
+     "cite": 16,
+     "title": "MEPC 85: IMO climate talks stall as shipping faces prolonged investment uncertainty - safety4sea",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxONmdVNVV5RVRrRFplVnNFS21sMjZPcHZqaXVPdk1oT1VlbHdOQUpMUUlPcjhfTVVBdXRjQVdCaWNHS3M5Y2FQREhKd0Y2UEUxYkZtMVpsV1Y5TERZek9aRUgyLTZmT0VoWlZOc1YxWHlqR0hpRGFGakxQaDlNN2toWllkNmJQcElwSlRzUXFfZnpzMmpDeThBWF8tT09XaXJZMWJKbGVVNW5Ydw?oc=5",
+     "src": "GN · IMO与净零框架",
+     "stage": "other"
+    },
+    {
+     "cite": 17,
+     "title": "IMO will not hold session to adopt net-zero climate framework this week, negotiations continue - Riviera Maritime Media",
+     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPZnNsX2FZbXVMcWtFSnR1OWFEazJtOGpqNE8xczhTT1pUV0RHQi0zVjE2azRBUDVwNWNJeVk5MVdTM2VhaDdvbm94YzVTc0pxMWN3YjI1cGdQM24zNFh2Y0pScTRsU18wa2dFTzFlOHNtM01zbUtfM1FLaEpGNUhZOW9aYjh3MEFFTG9LbDRHMnQ0bEJtb1Y3bmhVTHBGNVBiTi1vS242U3ZadkpISXdzdUwxU3B6UjczWWw0cHpsV1dHSTBzbUtF?oc=5",
+     "src": "GN · IMO与净零框架",
+     "stage": "planned"
+    },
+    {
+     "cite": 18,
+     "title": "IMO Members Slow Walks Decarbonization to Frustration of Shipowners - The Maritime Executive",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQSEM4UTVYSWlQWVNKb01QZDhHZWZrVklCRVNwNmpyR2p3a1ZLa2o0RDEybkFLTE5EYzNNcXVPQzdLeHRLQnVkb1BlSmp1UHFnM0kxd1l4Z2d6QWhjWEFKZE4zYVh4dlJHcUVRZHVnMTdqRUVGa2FleVg0MHdmVGREc0VCUExGWFhMWm1DS2djQTNPMm1mTW5uVkVGcVB1UGIxTlNZeHZyR0pnQQ?oc=5",
+     "src": "GN · IMO与净零框架",
+     "stage": "other"
+    },
+    {
+     "cite": 19,
+     "title": "IMO opens MEPC session unable to adopt the Net-Zero Framework - energynews.pro",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNVm1Lcm05RGw0NWFwc1dxTEpRWS1XSmJvNElpNUstY0pQQkMtczFDV1gxUl95RjlJaElESUtOVmhjb3Z4bzRnYVVLSWQtV28wUmFFRVlMaGsza3hsdERnQnEyUU13T3dhUi1mbG9vQzh0UHFrVkNjU0lYR0lubzBndkhleUpxRFJNd2g5WXdfSzY?oc=5",
+     "src": "GN · IMO决议与生效",
+     "stage": "other"
+    },
+    {
+     "cite": 20,
+     "title": "No Net-Zero Framework Vote This Week as IMO Extends MEPC 85 Into Friday - Ship & Bunker",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNX3BuWmllX1dOR2tLMHBiSVpma3c1N1hkQVU3TWpHWDFlWEpxaDFvUkpxcVpGaXJ6OG15SUwycENUSnBDQ3RPbnFuNDQwVXNYSndEWThBRGZvYkgyWC1BaElMSXJJVFU2ZVlObFJPWkpBUUtBSWstYVJNOXdQaWtUWjlLS1lYeDY3Y0xmUnhDZzRPRkliY3BlUGpoSnB4ZUpBM1BqcEhyS1pRakRkQS1QdkJEdnNidw?oc=5",
+     "src": "GN · IMO与净零框架",
+     "stage": "other"
+    },
+    {
+     "cite": 21,
+     "title": "IMO members resume talks on shipping’s net-zero framework - Journal of Commerce",
+     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPTy1oRzNwcXhybjlnQlIwYmJFMzFRRlNCWHFIT0hVRlMyQWJrYy1KcTIzcldIa1FFZkpoYzh4d1IzbTcwYzI1T0N1RmgwMWViTHZhZDlNUU0xaEt1Y0tYNTgxUjFxLS1CaV92aVowbUhWMmhpMGdHb2FJYU1EeFk3a0pMY3VMa1hRclRUYjNqVTd4ZzlueUh3?oc=5",
+     "src": "GN · IMO与净零框架",
+     "stage": "other"
+    },
+    {
+     "cite": 22,
+     "title": "IMO Net-Zero Framework remains unresolved as MEPC 85 gets underway - safety4sea",
+     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNMmdIbnVEUy1CQVQzSE9tOW1IWUcwTldjdkNsQUJJLVI5LTVpdDBPVnNaRmF5VkkwUzliTU9qdVZWVVM0VHFzY2VYTy15ZDc3VHJuVGVDbEEtWU9IcHZTbWdfMzdVS2VDOElkZkNGTGRZQU1USHhMcHA2ZmV4ZE1VMndFWThYQmhDQk1rRlBoaF85M3RJ?oc=5",
+     "src": "GN · IMO决议与生效",
+     "stage": "other"
+    },
+    {
+     "cite": 23,
+     "title": "IMO Carbon-Pricing Deal Appears Headed for Another Delay - gCaptain",
+     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQd0kxbnkwSVBJQm5LdlUzbmlGTXFMR3VXOWtUekpoMW4yckFEWGl4bHdacVhPdVpsUTJnVjVONHZFUjdSeVEwTGt1Z2phZGxmd1ZwVnlvWWQ1Qlh1X2JpTFUzWHNzQUFwVHF4TUZvSVVhNEVOYUxvLVdHYTNXdXdra3hESTY?oc=5",
+     "src": "GN · IMO决议与生效",
+     "stage": "other"
+    },
+    {
+     "cite": 24,
+     "title": "NGOs call on governments to avoid backsliding on climate ambition as MEPC 85 approaches - Manifold Times",
+     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOb2M2MGNWRFFEMHV3RHNHdlZuMkczY2dQMVhRaS1FR1ZnV3oxdWN4UUJHSlFieGZrYXoyZHFMOHJMaU9fdzJHb1I2alU4QzZ1dHZKWGh1WTB1cXh0X3pVSXAwdlk3bnJQMEZDaGJwQUpFdVVNWWpIaS14RzFER25xdnFjOHZ3N0dGUU14Q0M1VURscVhnOUNyTDEwaDRweV9meXNUR3hnb2NLVkwybVRTNXlRVkFwY3JrbHI4aUZqREM?oc=5",
+     "src": "GN · IMO决议与生效",
+     "stage": "other"
+    },
+    {
+     "cite": 25,
+     "title": "EU ETS Shipping Germany 2026: Surcharges and Clauses - Global Advisory Experts",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOdnI3TThaLUo5am5ZQmZtQ0gydm9JRTVuTVV5bDhFaVhjQjAzclZCV3kyRFhKRnpnem8tZXZwdXUzdGdZYzJXOWZtVFZzU2xhbEZkODNVU2p5ZmxoeXZGMGtQTjBXZXpNZkxQT2pvcE1zaF8xeGF0SDlZYnpUXzkxZGt6Zy1OOUM1aHdBMm45Nkw4TnZOX295QW5B?oc=5",
+     "src": "GN · FuelEU与EU ETS",
+     "stage": "other"
+    },
+    {
+     "cite": 26,
+     "title": "Shipping needs predictable EU ETS incentives to scale zero-emission fuels - safety4sea",
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQX3VLSF9ldUdxTFdmZWdnYXBheFVLWFRwMzk0Vlp0MHIzRUZKUEN6Y1RuMHA4YlNLN1Jib19VV2VBbUVxMHNxZlRHTFhaTEpyYzJ6N1pXYTd0d3NCeGxZLXVyWktrc2dWc2swcF9kaGhQUE9aNXg0TGZXMkhabkFtZE9FYWdiUW9UTHd0V2k5T2c5TGoyd1FkV0s2ZTdHUQ?oc=5",
+     "src": "GN · FuelEU与EU ETS",
+     "stage": "other"
+    },
+    {
+     "cite": 27,
+     "title": "The EU ETS and Shipping: A bumpy ride ahead? | France | Global law firm - Norton Rose Fulbright",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOcmp2T0Y0TEllY0VwLTkyeUZXWlJ0VDVUMnhVMkVuaXR3aUNoWlBSeE5nT0dzcjY3cTRKTnlaa0UyLU9xVGtDeXh5Sk1pQ01jUGxKcXFLaUxEVkZYYThTd1Foa1VURFhhRFZocGZPa3Q4eExPMVJ6X2RoM2RYQ043Z3lnRWlOQ1laWE1BSnNYTnEzbkg0NlZLUWdqMnhEYVNqV05uS3NWZWNwVkpNNzlYX0I5QmI?oc=5",
+     "src": "GN · FuelEU与EU ETS",
+     "stage": "other"
+    },
+    {
+     "cite": 28,
+     "title": "EU ETS: Shipping contributes up to €9B to EU and national budgets - Shipping Telegraph",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNTFIwd2hGTExKR1BxRkFFeUhSNUQzcEpNcmpLLWIwUE9CbEpSZGdqWmp1R3dyOFFRaG9DcE5TUHkzTjluTDd6RkRNc3FubWpKeTZ4b3k3UElVQmpmM1NWeHFWUjlNcGs2cTdmcE1oZUJfNEgwcjFOSG5zV3pjTUd6U1ZTN2NhT29TUVRkd1hyS2lRS2N3MHlJVmRJdFRNaGs1VVdEbDNiWTBieTFuVlI5RQ?oc=5",
+     "src": "GN · FuelEU与EU ETS",
+     "stage": "other"
+    },
+    {
+     "cite": 29,
+     "title": "Proposed Merchant Shipping (Fees) Regulations 2028",
+     "url": "https://www.gov.uk/government/consultations/proposed-merchant-shipping-fees-regulations-2028",
+     "src": "英国MCA · 法规与征求意见",
+     "stage": "policy"
+    },
+    {
+     "cite": 30,
+     "title": "Trelleborg Safety Link technology supports world-first commercial green ammonia bunkering",
+     "url": "https://www.hellenicshippingnews.com/trelleborg-safety-link-technology-supports-world-first-commercial-green-ammonia-bunkering/",
+     "src": "Hellenic Shipping News",
+     "stage": "other"
+    },
+    {
+     "cite": 31,
+     "title": "Tianying starts e-methanol production with shipping in focus",
+     "url": "https://www.hellenicshippingnews.com/tianying-starts-e-methanol-production-with-shipping-in-focus/",
+     "src": "Hellenic Shipping News",
+     "stage": "operating"
+    },
+    {
+     "cite": 32,
+     "title": "Wind Challenger-equipped LNG carrier named in South Korea",
+     "url": "https://ship.energy/energy/wind-challenger-equipped-lng-carrier-named-in-south-korea/",
+     "src": "Bunkerspot",
+     "stage": "other"
+    },
+    {
+     "cite": 33,
+     "title": "MOL Unveils Twin-Sail LNG Carrier for Tokyo Gas",
+     "url": "https://www.marinelink.com/news/mol-unveils-twinsail-lng-carrier-tokyo-544797",
+     "src": "MarineLink",
+     "stage": "other"
+    },
+    {
+     "cite": 34,
+     "title": "PIL names 9,000 TEU LNG dual-fuel boxship",
+     "url": "https://ship.energy/energy/pil-names-9000-teu-lng-dual-fuel-boxship/",
+     "src": "Bunkerspot",
+     "stage": "other"
+    },
+    {
+     "cite": 35,
+     "title": "Sawgrass LNG & Power wraps up first LNG shore-to-ship bunkering op at PortMiami",
+     "url": "https://www.manifoldtimes.com/news/sawgrass-lng-power-wraps-up-first-lng-shore-to-ship-bunkering-op-at-portmiami/",
+     "src": "Manifold Times",
+     "stage": "other"
+    },
+    {
+     "cite": 36,
+     "title": "FERC Grants Delfin LNG Extension for US FLNG Project's Onshore Bit",
+     "url": "https://www.marinelink.com/news/ferc-grants-delfin-lng-extension-us-flng-544783",
+     "src": "MarineLink",
+     "stage": "other"
+    },
+    {
+     "cite": 37,
+     "title": "Will the Power of Siberia 2 Gas Pipeline Impact LNG Tankering?",
+     "url": "https://maritime-executive.com/article/will-the-power-of-siberia-2-gas-pipeline-impact-lng-tankering",
+     "src": "The Maritime Executive",
+     "stage": "planned"
+    },
+    {
+     "cite": 38,
+     "title": "Everllence to supply propulsion packages for TT-Lines’ LNG-powered ferry pair",
+     "url": "https://ship.energy/energy/everllence-to-supply-propulsion-packages-for-tt-lines-lng-powered-ferry-pair/",
+     "src": "Bunkerspot",
+     "stage": "other"
+    },
+    {
+     "cite": 39,
+     "title": "Easing Into Port - Ethanol Producer Magazine",
+     "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1HOWlpVWhuazE1a25qZGg0aDd3VjZac2I2emF4RUhPMWdlVzFocmlRZDJHZUZJbUtSZlVGSGFPRTJtVzVOcWdsWnd6R0dqMWcta25ibEQ3djVyTEhKb0gzOTR0Zw?oc=5",
+     "src": "GN · 乙醇船用燃料",
+     "stage": "other"
+    },
+    {
+     "cite": 40,
+     "title": "Naming ceremony for Qatar Energy LNG dual fuel carriers",
+     "url": "https://ship.energy/energy/naming-ceremony-for-qatar-energy-lng-dual-fuel-carriers/",
+     "src": "Bunkerspot · 第2页",
+     "stage": "other"
+    },
+    {
+     "cite": 41,
+     "title": "CPG Bunkering adds bunker vessel to boost marine fuel supply in Mozambique",
+     "url": "https://www.manifoldtimes.com/news/cpg-bunkering-adds-bunker-vessel-to-boost-marine-fuel-supply-in-mozambique/",
+     "src": "Manifold Times",
+     "stage": "other"
+    },
+    {
+     "cite": 42,
+     "title": "Vitol Bunkers launches marine gasoil bunkering service in Mozambique",
+     "url": "https://www.manifoldtimes.com/news/vitol-bunkers-launches-marine-gasoil-bunkering-service-in-mozambique/",
+     "src": "Manifold Times",
+     "stage": "operating"
+    },
+    {
+     "cite": 43,
+     "title": "Exploring ethanol's potential in the growing marine fuel market - Tech Xplore",
+     "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPR2hzdzdzQXF5d2xnUkFUQzVwZlRzZmFpSWZTTmJmS2JSSGFIZF84OVJ4MEdrNnpxejdNRjVIWHNCNzU4NkNDNHEtSzhXUTRuZG5YMHpZUk1ZUXhzdnlqbWRsRDgtUVQwZW5pV1F4YmFGNVhGQkN5eGh2Mml6M3FEQWpDNkRNdnc?oc=5",
+     "src": "GN · 乙醇船用燃料",
+     "stage": "other"
+    },
+    {
+     "cite": 44,
+     "title": "Green Methanol: Why Ships Are Ready Before the Fuel Is - Kings Research",
+     "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9jM3d0eVdYb29kSXAzUkhDaVFndU9DNi11cGlBX280ZmtEVmNwTTJMSXoxYmw1ZmpHY3lzdXcycGs2dFdwMWJocnFWYzZzZ3ROUWVja25jd3c0bXJBdkdJa0FUTVgzUHU3S0l2WUtJV0xCcDZBODVxVV9hMk5RUVE?oc=5",
+     "src": "GN · 替代燃料技术",
+     "stage": "other"
+    },
+    {
+     "cite": 45,
+     "title": "NYK, Mitsubishi Gas Chemical Sign Charter Contract for Methanol Dual-Fuel Vessel - Marine News Magazine",
+     "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPR3I4OE5hejlvc1EycGtRUk03SmEyMl91b0RmSUIzUFpOajVidDVIdjVCTkI3Y2Z4djdqNWFMU0pFWHJDUnpxdTJ6OTFxTTBVZnNpa0NjZXBIZkpCNGo4b3VzTlNSME96TXhYNnhITnE0OGcwbWlEOVBuUklkUTF6dzdqVzE3UQ?oc=5",
+     "src": "GN · 替代燃料技术",
+     "stage": "planned"
+    },
+    {
+     "cite": 46,
+     "title": "Mitsubishi inks ammonia shipbuilding deal - The Motorship",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNblVLQlhSTDRtOWxtbENDbng0b0NRM1JyZWsyejJVMFpJTU90NjRJM3VGZVVWTmVPZVI2eDJqVW9mSE11U0M3cXdRNU9HTEVSQnV5TXk0d1hkUU1JRUNySS1EUlEzblF5a2JyVHo4MTNkYXlyY2x0cHJpVU1GTTcwZWNnVGxyZjZ5ZzFialdoWjltNmFzLUI2aEp6T2ttR2NSekVhZg?oc=5",
+     "src": "GN · 替代燃料技术",
+     "stage": "other"
+    },
+    {
+     "cite": 47,
+     "title": "CMA CGM, Copersucar and Bunker One complete first bioethanol bunkering of a deep-sea containership in Brazil, at the Port of Santos - Ethanol Producer Magazine",
+     "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQNk14cC0xb0FxWER0aElkbElsZ2JuWWJTQmhZNUV6b3NDU2pfNGpGSVNMdHM4VmdUMFdmRlJmZ3lfUEVJZm44TjY4ZVZ3dFFnNXJTam9lTVlBOWdpM0w5X1MtWURLMUdCX1ZUUWZfUXhFSWo4OS1mUjV2Mm5QVmpXaFlvUElTeDViWjRZSWhzT01ULURUbmFfdDNlZ0ZadW5zc0l6S0U3eHJMSFdxWHJaeXYxal9TNGRMOXlqZDlIcDhUaFlGZUlNQUdQMnVmc0FHRXNUSGtYaVdDVG9yT3BuM1pEbmtqS3ZUcVp6bjh4V1ZraG5JUWt1b3ZB?oc=5",
+     "src": "GN · 乙醇船用燃料",
+     "stage": "operating"
+    },
+    {
+     "cite": 48,
+     "title": "NYK unveils Izanami, the world’s first ammonia-fuelled gas carrier - ET Chemicals",
+     "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNUzFQWUdWZzN1SjRoWng3eFhVOEZoZVRNQ19Yb3U4S0FlRndSejc2RWJleWF2VHpUUDRkQjNwcEZZblR2TV80T1h3N1RoSnpLUmdkbWFBV00xNWhiNkk2R2ZPbW5ZeUlDdnJHU3oxR3NPSThjZG9IZGUtWG9Nb25aU3dpeFVTX2xuSWVkclBJQnVUWnBRdkVOV0FrZ09PSXB6OWc5RERXckUwYWJtU3Z1MFc2aFVMLXZrdXZsTEVaVEVoY2xCVFpOQ254OWFMSHFjTDd5dHp5dFE4VE4zQnAw0gHkAUFVX3lxTE9BRExzTDUwbU9hVm1FaXV3dnJpSXFUNzB1MThuWnRPejFhVWk1SVAzc2V0SjAzTHdISUM5NVFzSW9OazVXU3VDOWNibHlzY2M2MWRsOHNYb21pTFBfMGYycmVlOFhNYWU0UnN5VmxpTVV4alh1LWRTeURuZ3BnWF9UYTBsUlFZUmtwTTJPZWxqZE5DNDFIeEpQbGJqYkEzT2JxRUExem8xQnN0RnZIMDRPWHl6Y2ZwR2F1WmNmdXVJeDBrejN0bHh5OWlXdjk1YmdXZjM3VE0tZHIyWExleVFNWnFuNQ?oc=5",
+     "src": "GN · 替代燃料技术",
+     "stage": "other"
+    },
+    {
+     "cite": 49,
+     "title": "ClassNK Backs 40,000-DWT Ice-Class Bulk Carrier Design",
+     "url": "https://www.marinelink.com/news/classnk-backs-dwt-iceclass-bulk-carrier-544801",
+     "src": "MarineLink",
+     "stage": "other"
+    },
+    {
+     "cite": 50,
+     "title": "Alternative fuel vessel orders hit two-year high in November – DNV",
+     "url": "https://www.hellenicshippingnews.com/alternative-fuel-vessel-orders-hit-two-year-high-in-november-dnv/",
+     "src": "Hellenic Shipping News",
+     "stage": "planned"
+    },
+    {
+     "cite": 51,
+     "title": "中国船级社｜船用储供氢和加注系统",
+     "url": "https://www.ccs.org.cn/ccswz/specialDetail?id=202611241060191910&type=1",
+     "src": "法规原文直采 · 船级社/海事局",
+     "stage": "operating"
+    },
+    {
+     "cite": 52,
+     "title": "ClassNK grants AiP for EEDI Phase 3-compliant Ice Class IC bulk carrier",
+     "url": "https://ship.energy/technology/classnk-grants-aip-for-eedi-phase-3-compliant-ice-class-ic-bulk-carrier/",
+     "src": "Bunkerspot",
+     "stage": "other"
+    },
+    {
+     "cite": 53,
+     "title": "Petredec takes delivery of scrubber-fitted, ethylene/ethane-capable LEG vessels",
+     "url": "https://ship.energy/information/petredec-takes-delivery-of-scrubber-fitted-ethylene-ethane-capable-leg-vessels/",
+     "src": "Bunkerspot",
+     "stage": "operating"
+    },
+    {
+     "cite": 54,
+     "title": "US Senate votes to roll back federal approvals for Californian shore power rules",
+     "url": "https://ship.energy/technology/us-senate-votes-to-roll-back-federal-approvals-for-californian-shore-power-rules/",
+     "src": "Bunkerspot",
+     "stage": "policy"
+    },
+    {
+     "cite": 55,
+     "title": "CMA CGM chooses Wärtsilä hybrids for 10 new boxships",
+     "url": "https://www.seatrade-maritime.com/maritime-technology/cma-cgm-chooses-w-rtsil-hybrids-for-10-new-boxships",
+     "src": "Seatrade Maritime",
+     "stage": "other"
+    }
+   ],
+   "summary": {
+    "done": 0,
+    "policy": 0,
+    "progress": 2,
+    "watching": 13,
+    "new": 3,
+    "pool": 5,
+    "closed": 3
    }
   }
  ]
