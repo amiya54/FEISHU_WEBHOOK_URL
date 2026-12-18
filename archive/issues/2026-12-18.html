@@ -1,0 +1,3451 @@
+
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>船舶低碳情报双周报</title>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" integrity="sha512-BNaRQnYJYiPSqHHDb58B0yaPfCu+Wgds8Gp/gU33kqBtgNS4tSPHuGibyoeqMV/TJlSKda6FXzoEyYGjTe+vXA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+        <style>
+            * { box-sizing: border-box; }
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+                margin: 0;
+                padding: 16px;
+                background: #fafafa;
+                color: #333;
+                line-height: 1.5;
+            }
+
+            .container {
+                max-width: 600px;
+                margin: 0 auto;
+                background: white;
+                border-radius: 12px;
+                overflow: hidden;
+                box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+            }
+
+            .header {
+                background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+                color: white;
+                padding: 32px 24px;
+                text-align: center;
+                position: relative;
+                overflow: visible;
+            }
+
+            .header-watermark {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                font-size: clamp(40px, 8vw, 80px);
+                font-weight: 900;
+                letter-spacing: 0.05em;
+                color: rgba(255, 255, 255, 0.15);
+                pointer-events: none;
+                z-index: 1;
+                white-space: nowrap;
+                -webkit-mask-image: radial-gradient(circle 0px at 50% 50%, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%);
+                mask-image: radial-gradient(circle 0px at 50% 50%, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%);
+                transition: -webkit-mask-image 0.3s ease, mask-image 0.3s ease;
+                user-select: none;
+            }
+
+            .save-buttons {
+                position: absolute;
+                top: 16px;
+                right: 16px;
+                display: flex;
+                gap: 8px;
+                z-index: 10;
+            }
+
+            .save-btn-group {
+                position: relative;
+                display: flex;
+            }
+
+            .save-btn {
+                background: rgba(255, 255, 255, 0.2);
+                border: 1px solid rgba(255, 255, 255, 0.3);
+                color: white;
+                padding: 10px 18px;
+                border-radius: 6px 0 0 6px;
+                cursor: pointer;
+                font-size: 13px;
+                font-weight: 500;
+                transition: all 0.2s ease;
+                backdrop-filter: blur(10px);
+                white-space: nowrap;
+                min-height: 38px;
+                border-right: none;
+            }
+
+            .save-btn:hover {
+                background: rgba(255, 255, 255, 0.3);
+            }
+
+            .save-btn:active {
+                transform: translateY(0);
+            }
+
+            .save-btn:disabled {
+                opacity: 0.6;
+                cursor: not-allowed;
+            }
+
+            .save-dropdown-trigger {
+                background: rgba(255, 255, 255, 0.2);
+                border: 1px solid rgba(255, 255, 255, 0.3);
+                color: white;
+                padding: 10px 10px;
+                border-radius: 0 6px 6px 0;
+                cursor: pointer;
+                font-size: 11px;
+                transition: all 0.2s ease;
+                backdrop-filter: blur(10px);
+                min-height: 38px;
+                display: flex;
+                align-items: center;
+            }
+
+            .save-dropdown-trigger:hover {
+                background: rgba(255, 255, 255, 0.35);
+            }
+
+            .save-dropdown-menu {
+                position: absolute;
+                top: 100%;
+                right: 0;
+                margin-top: 4px;
+                background: rgba(255, 255, 255, 0.95);
+                backdrop-filter: blur(16px);
+                border: 1px solid rgba(0, 0, 0, 0.08);
+                border-radius: 10px;
+                padding: 4px;
+                min-width: 140px;
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(-4px);
+                transition: all 0.2s ease;
+                box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+            }
+
+            .save-btn-group:hover .save-dropdown-menu,
+            .save-dropdown-menu:hover {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+            }
+
+            .save-dropdown-item {
+                display: block;
+                width: 100%;
+                padding: 9px 14px;
+                background: none;
+                border: none;
+                color: #374151;
+                font-size: 13px;
+                cursor: pointer;
+                border-radius: 6px;
+                text-align: left;
+                transition: background 0.15s;
+                white-space: nowrap;
+            }
+
+            .save-dropdown-item:hover {
+                background: #f3f4f6;
+                color: #4f46e5;
+            }
+
+            .dropdown-icon {
+                width: 14px;
+                height: 14px;
+                margin-right: 8px;
+                vertical-align: -2px;
+                flex-shrink: 0;
+            }
+
+            .header-title {
+                font-size: 22px;
+                font-weight: 700;
+                margin: 0 0 20px 0;
+                position: relative;
+                z-index: 2;
+            }
+
+            .header-info {
+                position: relative;
+                z-index: 2;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 16px;
+                font-size: 14px;
+                opacity: 0.95;
+            }
+
+            .info-item {
+                text-align: center;
+            }
+
+            .info-label {
+                display: block;
+                font-size: 12px;
+                opacity: 0.8;
+                margin-bottom: 4px;
+            }
+
+            .info-value {
+                font-weight: 600;
+                font-size: 16px;
+            }
+
+            .content {
+                padding: 24px;
+            }
+
+            .word-group {
+                margin-bottom: 40px;
+            }
+
+            .word-group:first-child {
+                margin-top: 0;
+            }
+
+            .word-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 20px;
+                padding-bottom: 8px;
+                border-bottom: 1px solid #f0f0f0;
+            }
+
+            .word-info {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+
+            .word-name {
+                font-size: 17px;
+                font-weight: 600;
+                color: #1a1a1a;
+            }
+
+            .word-count {
+                color: #666;
+                font-size: 13px;
+                font-weight: 500;
+            }
+
+            .word-count.hot { color: #dc2626; font-weight: 600; }
+            .word-count.warm { color: #ea580c; font-weight: 600; }
+
+            .word-index {
+                color: #999;
+                font-size: 12px;
+            }
+
+            .news-item {
+                margin-bottom: 20px;
+                padding: 16px 0;
+                border-bottom: 1px solid #f5f5f5;
+                position: relative;
+                display: flex;
+                gap: 12px;
+                align-items: center;
+            }
+
+            .news-item:last-child {
+                border-bottom: none;
+            }
+
+            .news-item.new::after {
+                content: "NEW";
+                position: absolute;
+                top: 12px;
+                right: 0;
+                background: #fbbf24;
+                color: #92400e;
+                font-size: 9px;
+                font-weight: 700;
+                padding: 3px 6px;
+                border-radius: 4px;
+                letter-spacing: 0.5px;
+            }
+
+            .news-number {
+                color: #999;
+                font-size: 13px;
+                font-weight: 600;
+                min-width: 20px;
+                text-align: center;
+                flex-shrink: 0;
+                background: #f8f9fa;
+                border-radius: 50%;
+                width: 24px;
+                height: 24px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                align-self: flex-start;
+                margin-top: 8px;
+                position: relative;
+                cursor: pointer;
+                transition: background 0.15s, color 0.15s;
+            }
+            .news-number .num-text { transition: opacity 0.15s; }
+            .news-number .copy-icon {
+                position: absolute;
+                opacity: 0;
+                transition: opacity 0.15s;
+            }
+            .news-item:hover .news-number .num-text { opacity: 0; }
+            .news-item:hover .news-number .copy-icon { opacity: 1; }
+            .news-item:hover .news-number {
+                background: #eef2ff;
+                color: #4f46e5;
+            }
+            .news-number.copied {
+                background: #dcfce7 !important;
+            }
+            .news-number.copied .num-text { opacity: 0 !important; }
+            .news-number.copied .copy-icon { opacity: 1 !important; }
+            body.dark-mode .news-item:hover .news-number {
+                background: #4338ca;
+                color: #e0e7ff;
+            }
+            body.dark-mode .news-number.copied {
+                background: #166534 !important;
+            }
+
+            .news-content {
+                flex: 1;
+                min-width: 0;
+                padding-right: 40px;
+            }
+
+            .news-item.new .news-content {
+                padding-right: 50px;
+            }
+
+            .news-header {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                margin-bottom: 8px;
+                flex-wrap: wrap;
+            }
+
+            .source-name {
+                color: #666;
+                font-size: 12px;
+                font-weight: 500;
+            }
+
+            .keyword-tag {
+                color: #2563eb;
+                font-size: 12px;
+                font-weight: 500;
+                background: #eff6ff;
+                padding: 2px 6px;
+                border-radius: 4px;
+            }
+
+            .rank-num {
+                color: #fff;
+                background: #6b7280;
+                font-size: 10px;
+                font-weight: 700;
+                padding: 2px 6px;
+                border-radius: 10px;
+                min-width: 18px;
+                text-align: center;
+            }
+
+            .rank-num.top { background: #dc2626; }
+            .rank-num.high { background: #ea580c; }
+
+            .trend-up, .trend-down {
+                font-size: 12px;
+                margin-left: 2px;
+                vertical-align: middle;
+            }
+
+            .time-info {
+                color: #999;
+                font-size: 11px;
+            }
+
+            .count-info {
+                color: #059669;
+                font-size: 11px;
+                font-weight: 500;
+            }
+
+            .news-title {
+                font-size: 15px;
+                line-height: 1.4;
+                color: #1a1a1a;
+                margin: 0;
+            }
+
+            .news-link {
+                color: #2563eb;
+                text-decoration: none;
+            }
+
+            .news-link:hover {
+                text-decoration: underline;
+            }
+
+            .news-link:visited {
+                color: #7c3aed;
+            }
+
+            /* 通用区域分割线样式 */
+            .section-divider {
+                margin-top: 32px;
+                padding-top: 24px;
+                border-top: 2px solid #e5e7eb;
+            }
+
+            /* 热榜统计区样式 */
+            .hotlist-section {
+                /* 默认无边框，由 section-divider 动态添加 */
+            }
+
+            .new-section {
+                margin-top: 40px;
+                padding-top: 24px;
+            }
+
+            .new-section-title {
+                color: #1a1a1a;
+                font-size: 16px;
+                font-weight: 600;
+                margin: 0 0 20px 0;
+            }
+
+            .new-source-group {
+                margin-bottom: 24px;
+            }
+
+            .new-source-title {
+                color: #666;
+                font-size: 13px;
+                font-weight: 500;
+                margin: 0 0 12px 0;
+                padding-bottom: 6px;
+                border-bottom: 1px solid #f5f5f5;
+            }
+
+            .new-item {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 8px 0;
+                border-bottom: 1px solid #f9f9f9;
+            }
+
+            .new-item:last-child {
+                border-bottom: none;
+            }
+
+            .new-item-number {
+                color: #999;
+                font-size: 12px;
+                font-weight: 600;
+                min-width: 18px;
+                text-align: center;
+                flex-shrink: 0;
+                background: #f8f9fa;
+                border-radius: 50%;
+                width: 20px;
+                height: 20px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .new-item-rank {
+                color: #fff;
+                background: #6b7280;
+                font-size: 10px;
+                font-weight: 700;
+                padding: 3px 6px;
+                border-radius: 8px;
+                min-width: 20px;
+                text-align: center;
+                flex-shrink: 0;
+            }
+
+            .new-item-rank.top { background: #dc2626; }
+            .new-item-rank.high { background: #ea580c; }
+
+            .new-item-content {
+                flex: 1;
+                min-width: 0;
+            }
+
+            .new-item-title {
+                font-size: 14px;
+                line-height: 1.4;
+                color: #1a1a1a;
+                margin: 0;
+            }
+
+            .error-section {
+                background: #fef2f2;
+                border: 1px solid #fecaca;
+                border-radius: 8px;
+                padding: 16px;
+                margin-bottom: 24px;
+            }
+
+            .error-title {
+                color: #dc2626;
+                font-size: 14px;
+                font-weight: 600;
+                margin: 0 0 8px 0;
+            }
+
+            .error-list {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+            }
+
+            .error-item {
+                color: #991b1b;
+                font-size: 13px;
+                padding: 2px 0;
+                font-family: 'SF Mono', Consolas, monospace;
+            }
+
+            .footer {
+                margin-top: 32px;
+                padding: 20px 24px;
+                background: #f8f9fa;
+                border-top: 1px solid #e5e7eb;
+                text-align: center;
+            }
+
+            .footer-content {
+                font-size: 13px;
+                color: #6b7280;
+                line-height: 1.6;
+            }
+
+            .footer-link {
+                color: #4f46e5;
+                text-decoration: none;
+                font-weight: 500;
+                transition: color 0.2s ease;
+            }
+
+            .footer-link:hover {
+                color: #7c3aed;
+                text-decoration: underline;
+            }
+
+            .project-name {
+                font-weight: 600;
+                color: #374151;
+            }
+
+            @media (max-width: 480px) {
+                body { padding: 12px; }
+                .header { padding: 24px 20px; }
+                .content { padding: 20px; }
+                .footer { padding: 16px 20px; }
+                .header-info { grid-template-columns: 1fr; gap: 12px; }
+                .news-header { gap: 6px; }
+                .news-content { padding-right: 45px; }
+                .news-item { gap: 8px; }
+                .new-item { gap: 8px; }
+                .news-number { width: 20px; height: 20px; font-size: 12px; }
+                .save-buttons {
+                    position: static;
+                    margin-bottom: 16px;
+                    display: flex;
+                    gap: 8px;
+                    justify-content: center;
+                    width: 100%;
+                }
+                .save-btn-group {
+                    flex: 1;
+                }
+                .save-btn {
+                    width: 100%;
+                    border-radius: 6px 0 0 6px;
+                }
+            }
+
+            /* RSS 订阅内容样式 */
+            .rss-section {
+                margin-top: 32px;
+                padding-top: 24px;
+            }
+
+            .rss-section-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 20px;
+            }
+
+            .rss-section-title {
+                font-size: 18px;
+                font-weight: 600;
+                color: #059669;
+            }
+
+            .rss-section-count {
+                color: #6b7280;
+                font-size: 14px;
+            }
+
+            .feed-group {
+                margin-bottom: 24px;
+            }
+
+            .feed-group:last-child {
+                margin-bottom: 0;
+            }
+
+            .feed-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 12px;
+                padding-bottom: 8px;
+                border-bottom: 2px solid #10b981;
+            }
+
+            .feed-name {
+                font-size: 15px;
+                font-weight: 600;
+                color: #059669;
+            }
+
+            .feed-count {
+                color: #666;
+                font-size: 13px;
+                font-weight: 500;
+            }
+
+            .rss-item {
+                margin-bottom: 12px;
+                padding: 14px;
+                background: #f0fdf4;
+                border-radius: 8px;
+                border-left: 3px solid #10b981;
+            }
+
+            .rss-item:last-child {
+                margin-bottom: 0;
+            }
+
+            .rss-meta {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                margin-bottom: 6px;
+                flex-wrap: wrap;
+            }
+
+            .rss-time {
+                color: #6b7280;
+                font-size: 12px;
+            }
+
+            .rss-author {
+                color: #059669;
+                font-size: 12px;
+                font-weight: 500;
+            }
+
+            .rss-title {
+                font-size: 14px;
+                line-height: 1.5;
+                margin-bottom: 6px;
+            }
+
+            .rss-title-zh {
+                font-size: 12px;
+                color: #6b7280;
+                line-height: 1.5;
+                margin: 0 0 6px 0;
+            }
+
+            .rss-link {
+                color: #1f2937;
+                text-decoration: none;
+                font-weight: 500;
+            }
+
+            .rss-link:hover {
+                color: #059669;
+                text-decoration: underline;
+            }
+
+            .rss-summary {
+                font-size: 13px;
+                color: #6b7280;
+                line-height: 1.5;
+                margin: 0;
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+
+            /* 独立展示区样式 - 复用热点词汇统计区样式 */
+            .standalone-section {
+                margin-top: 32px;
+                padding-top: 24px;
+            }
+
+            .standalone-section-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 20px;
+            }
+
+            .standalone-section-title {
+                font-size: 18px;
+                font-weight: 600;
+                color: #059669;
+            }
+
+            .standalone-section-count {
+                color: #6b7280;
+                font-size: 14px;
+            }
+
+            .standalone-group {
+                margin-bottom: 40px;
+            }
+
+            .standalone-group:last-child {
+                margin-bottom: 0;
+            }
+
+            .standalone-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 20px;
+                padding-bottom: 8px;
+                border-bottom: 1px solid #f0f0f0;
+            }
+
+            .standalone-name {
+                font-size: 17px;
+                font-weight: 600;
+                color: #1a1a1a;
+            }
+
+            .standalone-count {
+                color: #666;
+                font-size: 13px;
+                font-weight: 500;
+            }
+
+            /* AI 分析区块样式 */
+            .ai-section {
+                margin-top: 32px;
+                padding: 24px;
+                background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+                border-radius: 12px;
+                border: 1px solid #bae6fd;
+            }
+
+            .ai-section-header {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                margin-bottom: 20px;
+            }
+
+            .ai-section-title {
+                font-size: 18px;
+                font-weight: 600;
+                color: #0369a1;
+            }
+
+            .ai-section-badge {
+                background: #0ea5e9;
+                color: white;
+                font-size: 11px;
+                font-weight: 600;
+                padding: 3px 8px;
+                border-radius: 4px;
+            }
+
+            .ai-block {
+                margin-bottom: 16px;
+                padding: 16px;
+                background: white;
+                border-radius: 8px;
+                box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            }
+
+            .ai-block:last-child {
+                margin-bottom: 0;
+            }
+
+            .ai-block-title {
+                font-size: 14px;
+                font-weight: 600;
+                color: #0369a1;
+                margin-bottom: 8px;
+            }
+
+            .ai-block-content {
+                font-size: 14px;
+                line-height: 1.6;
+                color: #334155;
+                white-space: pre-wrap;
+            }
+
+            /* ★船舶低碳情报双周报：AI 正文的 Markdown 渲染样式 */
+            .ai-block-content.ai-md { white-space: normal; }
+            .ai-md-lead {
+                font-size: 14px;
+                font-weight: 600;
+                color: #075985;
+                background: #f0f9ff;
+                border-left: 3px solid #0ea5e9;
+                padding: 10px 12px;
+                border-radius: 0 6px 6px 0;
+                margin: 0 0 12px 0;
+                line-height: 1.65;
+            }
+            .ai-md-item {
+                display: flex;
+                align-items: flex-start;
+                gap: 8px;
+                margin-bottom: 8px;
+                line-height: 1.65;
+            }
+            .ai-md-num {
+                flex: 0 0 auto;
+                min-width: 20px;
+                margin-top: 2px;
+                padding: 0 5px;
+                border-radius: 4px;
+                background: #0ea5e9;
+                color: #ffffff;
+                font-size: 12px;
+                font-weight: 600;
+                line-height: 18px;
+                text-align: center;
+                font-variant-numeric: tabular-nums;
+            }
+            .ai-md-dot { flex: 0 0 auto; color: #0ea5e9; font-size: 9px; line-height: 23px; }
+            .ai-md-text { flex: 1 1 auto; min-width: 0; }
+            .ai-md-text strong { color: #0c4a6e; font-weight: 600; }
+            .ai-md-p { margin: 0 0 8px 0; }
+            .ai-md-tablewrap { overflow-x: auto; margin: 4px 0 12px 0; -webkit-overflow-scrolling: touch; }
+            table.ai-md-table { border-collapse: collapse; width: 100%; font-size: 13px; }
+            table.ai-md-table th, table.ai-md-table td {
+                border: 1px solid #bae6fd;
+                padding: 6px 8px;
+                text-align: left;
+                vertical-align: top;
+                line-height: 1.55;
+            }
+            table.ai-md-table th {
+                background: #e0f2fe;
+                color: #075985;
+                font-weight: 600;
+                white-space: nowrap;
+            }
+            table.ai-md-table tbody tr:nth-child(even) { background: #f8fbff; }
+
+            .ai-error {
+                padding: 16px;
+                background: #fef2f2;
+                border: 1px solid #fecaca;
+                border-radius: 8px;
+                color: #991b1b;
+                font-size: 14px;
+            }
+
+            .ai-warning {
+                padding: 16px;
+                background: #fffbeb;
+                border: 1px solid #fde68a;
+                border-radius: 8px;
+                color: #92400e;
+                font-size: 14px;
+            }
+
+            .ai-info {
+                padding: 16px;
+                background: #f0f9ff;
+                border: 1px solid #bae6fd;
+                border-radius: 8px;
+                color: #0369a1;
+                font-size: 14px;
+            }
+
+            /* ===== 浏览器增强样式（渐进增强，邮件客户端无影响） ===== */
+
+            /* 宽屏模式 - 基础 */
+            body.wide-mode .container { max-width: 1200px; }
+            body.wide-mode .header-info { grid-template-columns: repeat(4, 1fr); }
+            body.wide-mode .content { padding: 32px 40px; }
+
+            /* 宽屏模式 - RSS feed-group 两列 */
+            body.wide-mode .rss-feeds-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 24px;
+            }
+            body.wide-mode .feed-group { margin-bottom: 0; }
+
+            /* 宽屏模式 - AI 分析区两列网格 */
+            body.wide-mode .ai-section .ai-blocks-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 16px;
+            }
+            body.wide-mode .ai-block { margin-bottom: 0; }
+
+            /* 宽屏模式 - 新增热点多列 */
+            body.wide-mode .new-section .new-sources-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 24px;
+            }
+            body.wide-mode .new-source-group { margin-bottom: 0; }
+
+            /* 宽屏模式 - 独立展示区多列 */
+            body.wide-mode .standalone-section .standalone-groups-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 24px;
+            }
+            body.wide-mode .standalone-group { margin-bottom: 0; }
+
+            /* Tab 栏 */
+            .tab-bar-wrapper {
+                position: sticky;
+                top: 0;
+                z-index: 10;
+                background: white;
+                display: none;
+                margin-bottom: 20px;
+                align-items: stretch;
+                border-bottom: 2px solid #e5e7eb;
+            }
+            body.wide-mode .tab-bar-wrapper { display: flex; }
+            body.wide-mode .tab-bar-wrapper.tab-hidden { display: none; }
+
+            .tab-bar {
+                flex: 1;
+                min-width: 0;
+                display: flex;
+                overflow-x: auto;
+                white-space: nowrap;
+                padding: 8px 0 12px 0;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                -ms-overflow-style: none;
+                gap: 4px;
+                mask-image: linear-gradient(to right, transparent, black 24px, black calc(100% - 24px), transparent);
+                -webkit-mask-image: linear-gradient(to right, transparent, black 24px, black calc(100% - 24px), transparent);
+            }
+            .tab-bar::-webkit-scrollbar { display: none; }
+            .tab-bar.scroll-start {
+                mask-image: linear-gradient(to right, black, black calc(100% - 24px), transparent);
+                -webkit-mask-image: linear-gradient(to right, black, black calc(100% - 24px), transparent);
+            }
+            .tab-bar.scroll-end {
+                mask-image: linear-gradient(to right, transparent, black 24px, black);
+                -webkit-mask-image: linear-gradient(to right, transparent, black 24px, black);
+            }
+            .tab-bar.scroll-start.scroll-end,
+            .tab-bar.no-overflow {
+                mask-image: none;
+                -webkit-mask-image: none;
+            }
+
+            .tab-arrow {
+                flex-shrink: 0;
+                width: 28px;
+                display: none;
+                align-items: center;
+                justify-content: center;
+                background: none;
+                border: none;
+                color: #9ca3af;
+                font-size: 20px;
+                font-weight: 300;
+                cursor: pointer;
+                padding: 0;
+                transition: color 0.15s ease;
+            }
+            .tab-arrow:hover { color: #4f46e5; }
+            .tab-arrow.visible { display: flex; }
+
+            .tab-scroll-indicator {
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                width: 0;
+                height: 2px;
+                background: #4f46e5;
+                border-radius: 0 1px 1px 0;
+                transition: width 0.1s linear;
+            }
+
+            .tab-btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                padding: 8px 16px;
+                border: none;
+                background: #f3f4f6;
+                color: #6b7280;
+                border-radius: 8px;
+                cursor: pointer;
+                font-size: 13px;
+                font-weight: 500;
+                white-space: nowrap;
+                transition: all 0.2s ease;
+                flex-shrink: 0;
+            }
+            .tab-btn:hover { background: #e5e7eb; color: #374151; }
+            .tab-btn.active { background: #4f46e5; color: white; }
+            .tab-count {
+                font-size: 11px;
+                background: rgba(0,0,0,0.1);
+                padding: 1px 6px;
+                border-radius: 10px;
+            }
+            .tab-btn.active .tab-count { background: rgba(255,255,255,0.3); }
+
+            /* 搜索栏 */
+            .search-bar { display: none; padding: 0 0 16px 0; }
+            .search-input {
+                width: 100%;
+                padding: 10px 16px;
+                border: 1px solid #e5e7eb;
+                border-radius: 8px;
+                font-size: 14px;
+                outline: none;
+                transition: border-color 0.2s;
+                box-sizing: border-box;
+            }
+            .search-input:focus { border-color: #4f46e5; box-shadow: 0 0 0 3px rgba(79,70,229,0.1); }
+            .search-input::placeholder { color: #9ca3af; }
+            /* ★补丁K：AI 正文 ↔ RSS 条目交叉引用 */
+            .cite-ref {
+                display: inline-block;
+                margin: 0 1px 0 3px;
+                padding: 0 5px;
+                border-radius: 8px;
+                font-size: 11px;
+                line-height: 16px;
+                font-weight: 600;
+                color: #1d4ed8;
+                background: #e0e7ff;
+                border: 1px solid #c7d2fe;
+                text-decoration: none;
+                vertical-align: 1px;
+                cursor: pointer;
+                white-space: nowrap;
+                transition: background .15s, color .15s;
+            }
+            .cite-ref:hover { background: #c7d2fe; color: #1e3a8a; }
+            .cite-ref.cite-auto {
+                color: #92400e;
+                background: #fef3c7;
+                border: 1px dashed #fcd34d;
+            }
+            .cite-ref.cite-auto:hover { background: #fde68a; }
+            .cite-ref.cite-dead {
+                color: #9ca3af;
+                background: #f3f4f6;
+                border: 1px solid #e5e7eb;
+                text-decoration: line-through;
+                cursor: not-allowed;
+            }
+            .rss-no {
+                margin-left: auto;
+                padding: 0 6px;
+                border-radius: 8px;
+                font-size: 11px;
+                line-height: 16px;
+                font-weight: 600;
+                color: #1d4ed8;
+                background: #eef2ff;
+                border: 1px solid #c7d2fe;
+            }
+            .rss-cited {
+                margin-left: 6px;
+                font-size: 12px;
+                color: #6b7280;
+                cursor: pointer;
+                border-bottom: 1px dotted #9ca3af;
+            }
+            .rss-cited:hover { color: #1d4ed8; border-bottom-color: #1d4ed8; }
+            .rss-item.cite-flash { animation: citeFlash 2.4s ease-out 1; }
+            @keyframes citeFlash {
+                0%   { background: #fef3c7; box-shadow: inset 0 0 0 3px #f59e0b; }
+                100% { background: transparent; box-shadow: none; }
+            }
+            /* ★补丁I：搜索的可见反馈（命中提示 / 高亮） */
+            .search-hint {
+                display: none;
+                margin-top: 8px;
+                font-size: 13px;
+                line-height: 1.6;
+                color: #6b7280;
+            }
+            .search-hint.show { display: block; }
+            .search-hint b { color: #4f46e5; font-weight: 600; }
+            .search-jump {
+                margin-left: 8px;
+                color: #059669;
+                font-weight: 600;
+                cursor: pointer;
+                text-decoration: underline;
+                text-underline-offset: 3px;
+            }
+            .search-jump:hover { color: #047857; }
+            .rss-item.search-hit,
+            .news-item.search-hit {
+                background: #fffbeb !important;
+                border-left-color: #f59e0b !important;
+                box-shadow: inset 0 0 0 1px #fde68a;
+            }
+
+            /* 右下角悬浮工具栏 */
+            .fab-bar {
+                position: fixed;
+                bottom: 24px;
+                right: 24px;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+                z-index: 100;
+                opacity: 0;
+                transform: translateY(10px);
+                transition: opacity 0.3s, transform 0.3s;
+                pointer-events: none;
+            }
+            .fab-bar.visible {
+                opacity: 1;
+                transform: translateY(0);
+                pointer-events: auto;
+            }
+            .fab-btn {
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                background: #4f46e5;
+                color: white;
+                border: none;
+                cursor: pointer;
+                font-size: 16px;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+                transition: transform 0.2s, background 0.2s;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                position: relative;
+            }
+            .fab-btn:hover { transform: scale(1.1); background: #4338ca; }
+            body.dark-mode .fab-btn { background: #533483; }
+            body.dark-mode .fab-btn:hover { background: #6d28d9; }
+
+            /* 快捷键 tooltip */
+            .fab-tooltip {
+                position: absolute;
+                bottom: 0;
+                right: 52px;
+                background: rgba(30, 30, 50, 0.92);
+                backdrop-filter: blur(12px);
+                color: white;
+                border-radius: 10px;
+                padding: 12px 16px;
+                white-space: nowrap;
+                font-size: 12px;
+                line-height: 1.8;
+                box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+                border: 1px solid rgba(255,255,255,0.1);
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(6px);
+                transition: all 0.2s ease;
+                pointer-events: none;
+            }
+            .fab-btn:hover .fab-tooltip,
+            .fab-btn.show-tip .fab-tooltip {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+                pointer-events: auto;
+            }
+            .fab-tooltip .tip-row {
+                display: flex;
+                justify-content: space-between;
+                gap: 16px;
+                align-items: center;
+            }
+            .fab-tooltip .tip-key {
+                background: rgba(255,255,255,0.15);
+                border-radius: 3px;
+                padding: 1px 6px;
+                font-family: monospace;
+                font-size: 11px;
+                margin-left: 8px;
+            }
+
+            /* 折叠/展开 */
+            .collapse-icon {
+                display: none;
+                margin-right: 6px;
+                font-size: 12px;
+                color: #9ca3af;
+                transition: transform 0.2s;
+                user-select: none;
+            }
+            .word-header.collapsible { cursor: pointer; }
+            .word-header.collapsible .collapse-icon { display: inline; }
+            .word-header.collapsible:hover {
+                background: #f9fafb;
+                border-radius: 6px;
+                margin: 0 -8px 20px -8px;
+                padding: 8px;
+            }
+            .word-group.collapsed .news-item { display: none; }
+            .word-group.collapsed .collapse-icon { transform: rotate(-90deg); }
+
+            /* Tab 切换动画 */
+            body.wide-mode .word-group[data-tab-index] { animation: tabFadeIn 0.2s ease; }
+            @keyframes tabFadeIn {
+                from { opacity: 0; transform: translateY(8px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+
+            /* 宽屏切换按钮 */
+            .toggle-wide-btn {
+                background: rgba(255, 255, 255, 0.2);
+                border: 1px solid rgba(255, 255, 255, 0.3);
+                color: white;
+                padding: 10px 14px;
+                border-radius: 6px;
+                cursor: pointer;
+                font-size: 15px;
+                transition: all 0.2s ease;
+                backdrop-filter: blur(10px);
+                line-height: 1;
+                min-height: 38px;
+            }
+            .toggle-wide-btn:hover {
+                background: rgba(255, 255, 255, 0.3);
+                border-color: rgba(255, 255, 255, 0.5);
+                transform: translateY(-1px);
+            }
+
+            /* ===== 暗色模式 ===== */
+            body.dark-mode {
+                background: #0f172a;
+                color: #e2e8f0;
+            }
+            body.dark-mode .container {
+                background: #1e293b;
+                box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+            }
+            body.dark-mode .header {
+                background: linear-gradient(135deg, #3730a3 0%, #7c3aed 100%);
+            }
+            body.dark-mode .content {
+                background: #1e293b;
+            }
+
+            /* 文字颜色 */
+            body.dark-mode .word-name,
+            body.dark-mode .new-section-title,
+            body.dark-mode .standalone-name,
+            body.dark-mode .new-item-title,
+            body.dark-mode .project-name { color: #f1f5f9; }
+            body.dark-mode .word-count,
+            body.dark-mode .word-index,
+            body.dark-mode .source-name,
+            body.dark-mode .time-info,
+            body.dark-mode .feed-count,
+            body.dark-mode .new-source-title,
+            body.dark-mode .standalone-count,
+            body.dark-mode .rss-section-count,
+            body.dark-mode .standalone-section-count,
+            body.dark-mode .news-meta,
+            body.dark-mode .rss-time,
+            body.dark-mode .rss-author,
+            body.dark-mode .rss-summary { color: #94a3b8; }
+            body.dark-mode .info-value { color: white; }
+
+            /* 链接 */
+            body.dark-mode .news-title a,
+            body.dark-mode .rss-title a,
+            body.dark-mode .new-item a,
+            body.dark-mode .standalone-item a,
+            body.dark-mode .rss-link { color: #93c5fd; }
+            body.dark-mode .news-title a:visited { color: #c4b5fd; }
+            body.dark-mode .rss-link:hover { color: #6ee7b7; }
+
+            /* 强调色 */
+            body.dark-mode .keyword-tag {
+                background: rgba(99,102,241,0.15);
+                color: #a5b4fc;
+            }
+            body.dark-mode .count-info { color: #6ee7b7; }
+            body.dark-mode .rss-source,
+            body.dark-mode .feed-name,
+            body.dark-mode .rss-section-title,
+            body.dark-mode .standalone-section-title { color: #6ee7b7; }
+
+            /* 边框与分割线 */
+            body.dark-mode .word-header,
+            body.dark-mode .news-item,
+            body.dark-mode .new-item,
+            body.dark-mode .standalone-item,
+            body.dark-mode .new-source-title,
+            body.dark-mode .standalone-header { border-bottom-color: #334155; }
+            body.dark-mode .section-divider { border-top-color: #334155; }
+            body.dark-mode .feed-header { border-bottom-color: #166534; }
+            body.dark-mode .tab-bar { border-bottom-color: #334155; }
+
+            /* 序号圆圈 */
+            body.dark-mode .news-number,
+            body.dark-mode .new-item-number {
+                background: #334155;
+                color: #94a3b8;
+            }
+
+            /* 折叠 hover */
+            body.dark-mode .word-header.collapsible:hover { background: #253347; }
+
+            /* Tab 栏 */
+            body.dark-mode .tab-bar-wrapper {
+                background: #1e293b;
+                border-bottom-color: #334155;
+            }
+            body.dark-mode .tab-arrow { color: #64748b; }
+            body.dark-mode .tab-arrow:hover { color: #c4b5fd; }
+            body.dark-mode .tab-scroll-indicator { background: #818cf8; }
+            body.dark-mode .tab-btn {
+                background: #334155;
+                color: #94a3b8;
+            }
+            body.dark-mode .tab-btn:hover {
+                background: #475569;
+                color: #e2e8f0;
+            }
+            body.dark-mode .tab-btn.active {
+                background: #6d28d9;
+                color: white;
+            }
+            body.dark-mode .tab-bar::-webkit-scrollbar-track { background: #1e293b; }
+            body.dark-mode .tab-bar::-webkit-scrollbar-thumb { background: #475569; }
+
+            /* 搜索框 */
+            body.dark-mode .search-input {
+                background: #1e293b;
+                border-color: #334155;
+                color: #e2e8f0;
+            }
+            body.dark-mode .search-input:focus {
+                border-color: #818cf8;
+                box-shadow: 0 0 0 3px rgba(129,140,248,0.15);
+            }
+            body.dark-mode .search-input::placeholder { color: #64748b; }
+            /* ★补丁K：交叉引用（深色模式） */
+            body.dark-mode .cite-ref {
+                color: #bfdbfe;
+                background: #1e3a5f;
+                border-color: #1e40af;
+            }
+            body.dark-mode .cite-ref:hover { background: #1e40af; color: #dbeafe; }
+            body.dark-mode .cite-ref.cite-auto {
+                color: #fcd34d;
+                background: #3a3113;
+                border-color: #b45309;
+            }
+            body.dark-mode .cite-ref.cite-dead {
+                color: #64748b;
+                background: #1f2937;
+                border-color: #374151;
+            }
+            body.dark-mode .rss-no {
+                color: #bfdbfe;
+                background: #1e3a5f;
+                border-color: #1e40af;
+            }
+            body.dark-mode .rss-cited { color: #94a3b8; border-bottom-color: #475569; }
+            body.dark-mode .rss-cited:hover { color: #bfdbfe; border-bottom-color: #bfdbfe; }
+            body.dark-mode .rss-item.cite-flash { animation: citeFlashDark 2.4s ease-out 1; }
+            @keyframes citeFlashDark {
+                0%   { background: #78350f; box-shadow: inset 0 0 0 3px #fbbf24; }
+                100% { background: transparent; box-shadow: none; }
+            }
+            /* ★补丁I：搜索反馈（深色模式） */
+            body.dark-mode .search-hint { color: #94a3b8; }
+            body.dark-mode .search-hint b { color: #a5b4fc; }
+            body.dark-mode .search-jump { color: #6ee7b7; }
+            body.dark-mode .search-jump:hover { color: #34d399; }
+            body.dark-mode .rss-item.search-hit,
+            body.dark-mode .news-item.search-hit {
+                background: #3a3113 !important;
+                border-left-color: #fbbf24 !important;
+                box-shadow: inset 0 0 0 1px #6b4e08;
+            }
+
+            /* RSS 卡片 */
+            body.dark-mode .rss-item {
+                background: #1a2e25;
+                border-left-color: #059669;
+            }
+
+            body.dark-mode .rss-title-zh {
+                color: #9ca3af;
+            }
+
+            /* AI 分析区 */
+            body.dark-mode .ai-section {
+                background: linear-gradient(135deg, #1e1b4b 0%, #1e293b 100%);
+                border-color: #334155;
+            }
+            body.dark-mode .ai-section-title { color: #a5b4fc; }
+            body.dark-mode .ai-section-badge { background: #4f46e5; }
+            body.dark-mode .ai-block {
+                background: #1e293b;
+                border-color: #334155;
+                box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+            }
+            body.dark-mode .ai-block-title { color: #a5b4fc; }
+            body.dark-mode .ai-block-content { color: #cbd5e1; }
+
+            /* ★船舶低碳情报双周报：Markdown 渲染样式（深色模式） */
+            body.dark-mode .ai-md-lead {
+                background: #0f2740;
+                color: #bae6fd;
+                border-left-color: #38bdf8;
+            }
+            body.dark-mode .ai-md-text strong { color: #bae6fd; }
+            body.dark-mode table.ai-md-table th,
+            body.dark-mode table.ai-md-table td { border-color: #1e3a5f; }
+            body.dark-mode table.ai-md-table th { background: #0f2740; color: #bae6fd; }
+            body.dark-mode table.ai-md-table tbody tr:nth-child(even) { background: #10202f; }
+            body.dark-mode .ai-warning {
+                background: #422006;
+                border-color: #854d0e;
+                color: #fbbf24;
+            }
+            body.dark-mode .ai-error {
+                background: #450a0a;
+                border-color: #991b1b;
+                color: #fca5a5;
+            }
+            body.dark-mode .ai-info {
+                background: #172554;
+                border-color: #1e40af;
+                color: #93c5fd;
+            }
+
+            /* 错误区 */
+            body.dark-mode .error-section {
+                background: #1c1917;
+                border-color: #78350f;
+            }
+            body.dark-mode .error-title { color: #fca5a5; }
+            body.dark-mode .error-item { color: #f87171; }
+
+            /* Footer */
+            body.dark-mode .footer {
+                background: #0f172a;
+                border-top-color: #334155;
+                color: #94a3b8;
+            }
+            body.dark-mode .footer-link { color: #93c5fd; }
+            body.dark-mode .footer-link:hover { color: #c4b5fd; }
+
+            /* 悬浮按钮 */
+            body.dark-mode .fab-btn { background: #6d28d9; }
+            body.dark-mode .fab-btn:hover { background: #7c3aed; }
+
+            /* 下拉菜单 */
+            body.dark-mode .save-dropdown-menu {
+                background: rgba(30,41,59,0.95);
+                border-color: #475569;
+                box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+            }
+            body.dark-mode .save-dropdown-item {
+                color: #e2e8f0;
+            }
+            body.dark-mode .save-dropdown-item:hover {
+                background: #334155;
+                color: #c4b5fd;
+            }
+
+            /* 暗色模式切换按钮 */
+            .toggle-dark-btn {
+                background: rgba(255, 255, 255, 0.2);
+                border: 1px solid rgba(255, 255, 255, 0.3);
+                color: white;
+                padding: 10px 14px;
+                border-radius: 6px;
+                cursor: pointer;
+                font-size: 15px;
+                transition: all 0.2s ease;
+                backdrop-filter: blur(10px);
+                line-height: 1;
+                min-height: 38px;
+            }
+            .toggle-dark-btn:hover {
+                background: rgba(255, 255, 255, 0.3);
+                border-color: rgba(255, 255, 255, 0.5);
+                transform: translateY(-1px);
+            }
+
+            /* 快捷键面板已集成到 fab-tooltip */
+
+            /* 阅读进度条 */
+            .reading-progress {
+                position: fixed;
+                top: 0; left: 0;
+                width: 0;
+                height: 3px;
+                background: linear-gradient(90deg, #4f46e5, #7c3aed);
+                z-index: 9999;
+                transition: width 0.1s linear;
+            }
+            body.dark-mode .reading-progress {
+                background: linear-gradient(90deg, #8ab4f8, #c58af9);
+            }
+
+            /* 复制按钮样式已集成到 .news-number */
+
+
+
+            /* 新上榜标记 */
+            .badge-new {
+                display: inline-block;
+                background: linear-gradient(135deg, #f43f5e, #ec4899);
+                color: white;
+                font-size: 10px;
+                font-weight: 600;
+                padding: 1px 6px;
+                border-radius: 3px;
+                margin-left: 6px;
+                vertical-align: middle;
+                letter-spacing: 0.5px;
+            }
+            body.dark-mode .badge-new {
+                background: linear-gradient(135deg, #be185d, #9333ea);
+            }
+        </style>
+    <!--TRACK:CSS:START-->
+<style id="track-style">
+/* ── 跨期跟踪（附录样式 · 2026-10-21 重做）────────────────────────
+   旧版是 4 列硬表格（事项 / 上期 / 本期 / 依据），要塞进 8 行，
+   读者看到的是「一堆短词 + 几个彩色小块」，说不出这件事到底怎么了。
+   新版改成「一行一件事」的时间线卡片：
+     左圆点 = 状态，标题占一行，下面一句「上期阶段 → 本期结果」，
+     依据缩到右侧。扫一眼先看到彩色圆点分布，再逐条读变化。 */
+.track-wrap{max-width:1120px;margin:0 auto;padding:6px 16px 46px}
+.track-box{border:1px solid #e2e8f0;border-radius:14px;background:#fff;overflow:hidden;
+box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.track-box>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;
+flex-wrap:wrap;gap:4px 12px;padding:16px 20px 13px;border-bottom:1px solid #f1f5f9}
+.track-box>summary::-webkit-details-marker{display:none}
+.track-box>summary::before{content:"▸";color:#94a3b8;font-size:11px;margin-right:2px;
+transition:transform .15s;display:inline-block}
+.track-box[open]>summary::before{transform:rotate(90deg)}
+.tk-eyebrow{font-size:11px;letter-spacing:.14em;color:#94a3b8;text-transform:uppercase}
+.tk-h{font-size:15.5px;font-weight:600;color:#0f172a;letter-spacing:-.01em}
+.tk-sub{font-size:12.5px;color:#64748b}
+.tk-arch{margin-left:auto;font-size:12px;color:#2563eb;text-decoration:none;
+border-bottom:1px dashed #bfdbfe;white-space:nowrap;align-self:center}
+.tk-arch:hover{border-bottom-color:#2563eb}
+
+/* 摘要计数条：先给「结果分布」，再给明细 */
+.tk-chips{display:flex;flex-wrap:wrap;gap:8px;padding:13px 20px;background:#fafbfc;
+border-bottom:1px solid #f1f5f9}
+.tk-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;
+font-size:12px;color:#475569;background:#fff;border:1px solid #e2e8f0;white-space:nowrap}
+.tk-chip b{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1}
+.tk-chip i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.c-done b{color:#059669}
+.c-done i{background:#059669}
+.c-policy b{color:#2563eb}.c-policy i{background:#2563eb}
+.c-progress b{color:#d97706}.c-progress i{background:#d97706}
+.c-watching b{color:#94a3b8}.c-watching i{background:#cbd5e1}
+.c-closed b{color:#94a3b8}.c-closed i{background:#64748b}
+.c-new b{color:#7c3aed}.c-new i{background:#a78bfa}
+
+/* 明细：一行一件事 */
+.tk-list{list-style:none;margin:0;padding:4px 0 6px}
+.tk-row{display:flex;gap:12px;padding:13px 20px;border-top:1px solid #f5f7fa}
+.tk-row:first-child{border-top:0}
+.tk-row:hover{background:#fbfdff}
+.tk-rail{flex:0 0 10px;display:flex;justify-content:center;padding-top:5px}
+.tk-dot{width:9px;height:9px;border-radius:50%;display:block;box-shadow:0 0 0 3px rgba(148,163,184,.14)}
+.d-done{background:#059669}
+.d-policy{background:#2563eb}
+.d-progress{background:#d97706}
+.d-watching{background:#cbd5e1}
+.d-new{background:#a78bfa}
+.tk-body{flex:1;min-width:0}
+.tk-line1{display:block;overflow:hidden}
+.tk-tag{float:left;margin:2px 9px 0 0;font-size:11px;padding:1px 8px;border-radius:5px;line-height:1.7;
+border:1px solid transparent;white-space:nowrap}
+.t-done{background:#ecfdf5;color:#047857;border-color:#a7f3d0}
+.t-policy{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
+.t-progress{background:#fffbeb;color:#b45309;border-color:#fde68a}
+.t-watching{background:#f8fafc;color:#64748b;border-color:#e2e8f0}
+.t-new{background:#f5f3ff;color:#6d28d9;border-color:#ddd6fe}
+.tk-name{display:block;color:#0f172a;font-size:13.5px;line-height:1.65;text-decoration:none;
+display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+a.tk-name:hover{color:#1d4ed8;text-decoration:underline;text-underline-offset:2px}
+.tk-line2{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:5px;
+font-size:12px;color:#94a3b8}
+.tk-from{color:#64748b}
+.tk-ar{color:#cbd5e1;font-size:11px}
+.tk-to{color:#334155;font-weight:500}
+.tk-to.dim{color:#94a3b8;font-weight:400}
+.tk-meta{margin-left:auto;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.tk-ref{display:inline-block;padding:0 5px;border-radius:4px;background:#f1f5f9;color:#475569;
+font-size:11px;text-decoration:none;border:1px solid #e2e8f0;line-height:1.5}
+.tk-ref:hover{background:#e0e7ff;color:#3730a3;border-color:#c7d2fe}
+.tk-note{padding:10px 20px 14px;font-size:11.5px;color:#94a3b8;line-height:1.75;
+border-top:1px solid #f5f7fa}
+@media(max-width:640px){
+  .track-wrap{padding:4px 10px 34px}
+  .tk-row{padding:12px 14px;gap:8px}
+  .track-box>summary{padding:14px 14px 11px}
+  .tk-chips{padding:11px 14px;gap:6px}
+  .tk-meta{margin-left:0;width:100%}
+  .tk-note{padding:9px 14px 12px}
+}
+.rss-item:target{background:#fff7ed;box-shadow:inset 3px 0 0 #f59e0b}
+body.dark-mode .track-box{background:#1e293b;border-color:#334155}
+body.dark-mode .track-box>summary{border-bottom-color:#334155}
+body.dark-mode .tk-h,body.dark-mode .tk-name{color:#e2e8f0}
+body.dark-mode .tk-eyebrow,body.dark-mode .tk-sub,body.dark-mode .tk-from,
+body.dark-mode .tk-line2{color:#94a3b8}
+body.dark-mode .tk-chips{background:#182234;border-bottom-color:#334155}
+body.dark-mode .tk-chip{background:#1e293b;border-color:#334155;color:#cbd5e1}
+body.dark-mode .tk-row{border-top-color:#334155}
+body.dark-mode .tk-row:hover{background:#243244}
+body.dark-mode .tk-to{color:#e2e8f0}
+body.dark-mode .tk-to.dim{color:#94a3b8}
+body.dark-mode .tk-ref{background:#334155;color:#cbd5e1;border-color:#475569}
+body.dark-mode .tk-arch{color:#93c5fd;border-bottom-color:#1e40af}
+body.dark-mode .t-done{background:#14532d;color:#bbf7d0;border-color:#166534}
+body.dark-mode .t-policy{background:#1e3a8a;color:#dbeafe;border-color:#1e40af}
+body.dark-mode .t-progress{background:#78350f;color:#fde68a;border-color:#92400e}
+body.dark-mode .t-watching{background:#334155;color:#cbd5e1;border-color:#475569}
+body.dark-mode .t-new{background:#3b0764;color:#ddd6fe;border-color:#6d28d9}
+body.dark-mode .tk-note{color:#64748b;border-top-color:#334155}
+body.dark-mode .d-watching{background:#475569}
+body.dark-mode .rss-item:target{background:#422006;box-shadow:inset 3px 0 0 #f59e0b}
+</style>
+<!--TRACK:CSS:END-->
+</head>
+    <body>
+        <div class="reading-progress"></div>
+        <div class="container">
+            <div class="header">
+                <div class="header-watermark">船舶低碳情报</div>
+                <div class="save-buttons">
+                    <button class="toggle-wide-btn" onclick="toggleWideMode()" title="切换宽屏/窄屏">⛶</button>
+                    <button class="toggle-dark-btn" onclick="toggleDarkMode()" title="切换暗色/亮色">☽</button>
+                    <div class="save-btn-group">
+                        <button class="save-btn" onclick="saveAsImage(event)">导出</button>
+                        <button class="save-dropdown-trigger">▾</button>
+                        <div class="save-dropdown-menu">
+                            <button class="save-dropdown-item" onclick="saveAsImage(event)"><svg class="dropdown-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="12" height="12" rx="2"/><circle cx="8" cy="7.5" r="2.5"/><path d="M12 4h.01"/></svg>整页截图</button>
+                            <button class="save-dropdown-item" onclick="saveAsMultipleImages(event)"><svg class="dropdown-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="4" width="10" height="10" rx="1.5"/><path d="M5 4V2.5A1.5 1.5 0 016.5 1h7A1.5 1.5 0 0115 2.5v7a1.5 1.5 0 01-1.5 1.5H12"/></svg>分段截图</button>
+                            <button class="save-dropdown-item" onclick="saveAsMarkdown()"><svg class="dropdown-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 2h11A1.5 1.5 0 0115 3.5v9a1.5 1.5 0 01-1.5 1.5h-11A1.5 1.5 0 011 12.5v-9A1.5 1.5 0 012.5 2z"/><path d="M4 11V5l2.5 3L9 5v6"/><path d="M11.5 8v3m0 0l-1.5-2m1.5 2l1.5-2"/></svg>Markdown</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="header-title">船舶低碳情报双周报</div>
+                <div data-ai-system-line="1" style="display:block!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;flex:0 0 100%!important;margin:6px 0 0!important;color:inherit!important;opacity:.76;font-size:13px!important;line-height:1.5!important;font-weight:400!important;letter-spacing:0!important"><span style="display:block!important">绿色船舶合规与绿能改装决策AI辅助支持系统</span><span style="display:block!important;margin-top:2px!important;font-size:12px!important;opacity:.82!important">技术中心低碳技术研发室出品</span></div>
+                <div class="header-info">
+                    <div class="info-item">
+                        <span class="info-label">报告类型</span>
+                        <span class="info-value">增量分析</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">生成时间</span>
+                        <span class="info-value">12-18 11:33</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">RSS 命中</span>
+                        <span class="info-value">22 / 90</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">RSS 源</span>
+                        <span class="info-value">17/30</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">AI 分析</span>
+                        <span class="info-value">22</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content">
+                <div class="search-bar">
+                    <!-- ★补丁I：placeholder 说准搜索范围；下方容器显示命中反馈 -->
+                    <input type="text" class="search-input" placeholder="搜索下方 RSS 条目标题..." oninput="handleSearch(this.value)">
+                    <div class="search-hint" id="search-hint"></div>
+                </div>
+                <div class="ai-section">
+                    <div class="ai-section-header">
+                        <div class="ai-section-title">✨ 船舶低碳情报双周报</div>
+                        <span class="ai-section-badge">AI</span>
+                    </div>
+                    <div class="ai-blocks-grid">
+                    <div class="ai-block">
+                        <div class="ai-block-title">一、本期要览</div>
+                        <div class="ai-block-content ai-md"><div class="ai-md-lead">本期主线：IMO 净零框架谈判未达成，甲醇与 LNG 加注设施双线加密，风助推甲醇双燃料实船交付<a class="cite-ref" href="#rss-14" data-target="rss-14" data-n="14">#14</a><a class="cite-ref" href="#rss-6" data-target="rss-6" data-n="6">#6</a><a class="cite-ref" href="#rss-7" data-target="rss-7" data-n="7">#7</a></div><div class="ai-md-item"><span class="ai-md-num">1</span><div class="ai-md-text"><strong>净零框架谈判未达成</strong>：本期报道确认 IMO 未能就净零框架达成协议，2027 年仍可能出现新的妥协方案。该机制的时间表、燃料强度限值与适用船型目前全部未定，设计端不宜按固定年份锁死方案<a class="cite-ref" href="#rss-14" data-target="rss-14" data-n="14">#14</a></div></div><div class="ai-md-item"><span class="ai-md-num">2</span><div class="ai-md-text"><strong>欧洲脱碳基金首关募资</strong>：专注欧洲海事脱碳的基金在首次关闭期达到 8700 万欧元，资金指向可落地的船用减排技术。这类资金通常经示范与改装项目传导到船东的改装决策与订单节奏<a class="cite-ref" href="#rss-15" data-target="rss-15" data-n="15">#15</a></div></div><div class="ai-md-item"><span class="ai-md-num">3</span><div class="ai-md-text"><strong>FuelEU 合规进入常态化采购</strong>：有燃油供应商将业务扩展至排放配额采购与 FuelEU Maritime 合规管理，说明执行层面已按航次核算与年度申报运转，船上的燃料计量与记录接口需匹配申报口径<a class="cite-ref" href="#rss-17" data-target="rss-17" data-n="17">#17</a></div></div><div class="ai-md-item"><span class="ai-md-num">4</span><div class="ai-md-text"><strong>风助推甲醇双燃料矿砂船交付</strong>：全球首艘风助推与甲醇双燃料组合的矿砂船交付，属实船交付而非概念设计。两套系统同船集成可作为本厂评估甲板布置、吊装作业与能效收益的实物参照<a class="cite-ref" href="#rss-6" data-target="rss-6" data-n="6">#6</a></div></div><div class="ai-md-item"><span class="ai-md-num">5</span><div class="ai-md-text"><strong>东南亚 LNG 加注设施加密</strong>：TotalEnergies 与 Sembcorp 成立合资开发新加坡 LNG 加注，Muar LNG 加入 SEA-LNG 并推进柔佛加注码头，区域双燃料船的加注保障继续补齐<a class="cite-ref" href="#rss-7" data-target="rss-7" data-n="7">#7</a><a class="cite-ref" href="#rss-11" data-target="rss-11" data-n="11">#11</a></div></div><div class="ai-md-item"><span class="ai-md-num">6</span><div class="ai-md-text"><strong>电制甲醇供给端多点推进</strong>：三菱与 ACME 就印度 e-甲醇项目签署技术许可，英国 Leith 联合体启动绿氢与船用 e-甲醇的探索性工作，两者均处于授权或探索阶段，未到投产<a class="cite-ref" href="#rss-5" data-target="rss-5" data-n="5">#5</a><a class="cite-ref" href="#rss-9" data-target="rss-9" data-n="9">#9</a></div></div><div class="ai-md-item"><span class="ai-md-num">7</span><div class="ai-md-text"><strong>港口端绿色激励落地</strong>：克莱佩达港 2027 年起引入新的基础设施收费并对绿色船舶给予折扣，伦敦港务局探索面向汽车工厂的绿色航运走廊，绿色属性开始与港口成本直接挂钩<a class="cite-ref" href="#rss-20" data-target="rss-20" data-n="20">#20</a><a class="cite-ref" href="#rss-22" data-target="rss-22" data-n="22">#22</a></div></div></div>
+                    </div>
+                    <div class="ai-block">
+                        <div class="ai-block-title">二、法规前沿</div>
+                        <div class="ai-block-content ai-md"><div class="ai-md-lead">本期未捕获到官网直采的法规原文，也无带文件号的新发布文件，重点在净零框架谈判进程与合规执行面<a class="cite-ref" href="#rss-14" data-target="rss-14" data-n="14">#14</a><a class="cite-ref" href="#rss-13" data-target="rss-13" data-n="13">#13</a></div><p class="ai-md-p">本期 RSS 中未出现船级社或海事局官网直采的法规原文条目，也未出现带有文件号的新发布法规、规范、指南或征求意见稿，因此不列法规清单表。以下按事项逐条解读本期的法规与合规信息。</p><div class="ai-md-item"><span class="ai-md-num">1</span><div class="ai-md-text"><strong>净零框架谈判仍未达成</strong>：本期报道确认 IMO 未能就净零框架达成协议，讨论延续，2027 年存在形成新妥协方案的可能。该机制目前处于谈判阶段，既未通过也未生效，其最终生效时间表、燃料强度限值与适用船型全部未定。对本厂设计而言，不能按某一年份锁死方案：在研船型的燃料全生命周期核算边界（含上游排放）应按最严口径预留余量，双燃料舱容与管路预留不宜过早固化<a class="cite-ref" href="#rss-14" data-target="rss-14" data-n="14">#14</a></div></div><div class="ai-md-item"><span class="ai-md-num">2</span><div class="ai-md-text"><strong>MARPOL 执法进入重罚阶段</strong>：一家希腊航运公司就美国 MARPOL 指控认罪，被判 200 万美元罚金。个案本身不构成新规，但反映油污水、垃圾等操作性排放的取证与追责在加密。对船厂而言，落点在交付前的油水分离装置布置、污油水舱容量、排放监测接口，以及随船记录的可追溯性<a class="cite-ref" href="#rss-13" data-target="rss-13" data-n="13">#13</a></div></div><div class="ai-md-item"><span class="ai-md-num">3</span><div class="ai-md-text"><strong>欧洲脱碳基金首关 8700 万欧元</strong>：面向欧洲海事脱碳的基金在首次关闭期达到 8700 万欧元。若资金进入示范与改装项目，会直接影响船东的改装决策与订单节奏；船厂可把该基金后续支持的项目类型作为技术方向的参照，而不必等订单落地<a class="cite-ref" href="#rss-15" data-target="rss-15" data-n="15">#15</a></div></div><div class="ai-md-item"><span class="ai-md-num">4</span><div class="ai-md-text"><strong>FuelEU 合规服务已商业化</strong>：有燃油供应商把业务延伸至排放配额采购与 FuelEU Maritime 合规管理。这说明该法规的执行已进入每航次燃料消耗核算、留样与年度申报阶段。设计上的对应要求是燃料流量计量、燃料切换记录与数据导出要能对接合规申报口径，相关接口须在建造阶段预留<a class="cite-ref" href="#rss-17" data-target="rss-17" data-n="17">#17</a></div></div><div class="ai-md-item"><span class="ai-md-num">5</span><div class="ai-md-text"><strong>港口收费侧出现绿色折扣</strong>：克莱佩达港宣布 2027 年起引入新的基础设施收费并对绿色船舶给予折扣。这是港口费率规则而非排放法规，但它把绿色属性变成了运营成本的可比项。设计端需要在投标时拿出可核验的燃料类型、能效指数与岸电接口证明<a class="cite-ref" href="#rss-20" data-target="rss-20" data-n="20">#20</a></div></div><div class="ai-md-item"><span class="ai-md-num">6</span><div class="ai-md-text"><strong>绿色航运走廊从货主端发起</strong>：伦敦港务局正在探索为福特汽车工厂建设绿色航运走廊。走廊通常以货主需求为锚点，要求承运船具备明确的燃料或能效路径。若走廊成形，会带动特定航线的绿色运力要求，可作为新造船型方案的前瞻输入<a class="cite-ref" href="#rss-22" data-target="rss-22" data-n="22">#22</a></div></div></div>
+                    </div>
+                    <div class="ai-block">
+                        <div class="ai-block-title">三、产业动态</div>
+                        <div class="ai-block-content ai-md"><div class="ai-md-lead">本期产业动态集中在甲醇与电制甲醇供给、LNG 加注网络加密、风助推实船交付三条线<a class="cite-ref" href="#rss-6" data-target="rss-6" data-n="6">#6</a><a class="cite-ref" href="#rss-7" data-target="rss-7" data-n="7">#7</a><a class="cite-ref" href="#rss-5" data-target="rss-5" data-n="5">#5</a></div><div class="ai-md-item"><span class="ai-md-num">1</span><div class="ai-md-text"><strong>风助推甲醇双燃料矿砂船交付</strong>：全球首艘同时采用风助推装置与甲醇双燃料动力的矿砂船已交付，属实船交付。风助推与甲醇主机同船集成，为评估甲板气流、吊装作业与进出港收放之间的干扰提供了实物参照<a class="cite-ref" href="#rss-6" data-target="rss-6" data-n="6">#6</a></div></div><div class="ai-md-item"><span class="ai-md-num">2</span><div class="ai-md-text"><strong>印度 e-甲醇项目技术授权</strong>：三菱与 ACME Group 就印度 e-甲醇项目签署技术许可协议，属燃料生产端的技术授权，不是船端设备供应。产能落地节奏将决定南亚区域双燃料船的加注可行性<a class="cite-ref" href="#rss-5" data-target="rss-5" data-n="5">#5</a></div></div><div class="ai-md-item"><span class="ai-md-num">3</span><div class="ai-md-text"><strong>英国 Leith 探索绿氢与 e-甲醇</strong>：英国联合体启动在 Leith 生产绿氢与船用 e-甲醇的探索性工作，仍属早期可行性阶段，未见产能规模与投产时间<a class="cite-ref" href="#rss-9" data-target="rss-9" data-n="9">#9</a></div></div><div class="ai-md-item"><span class="ai-md-num">4</span><div class="ai-md-text"><strong>废水制生物甲醇获英国资助</strong>：废水转化制生物甲醇项目获得英国资助，原料来源与常规生物柴油、生物燃料掺混路线分流，属小规模项目<a class="cite-ref" href="#rss-4" data-target="rss-4" data-n="4">#4</a></div></div><div class="ai-md-item"><span class="ai-md-num">5</span><div class="ai-md-text"><strong>新加坡 LNG 加注合资成立</strong>：TotalEnergies 与 Sembcorp 成立合资公司开发新加坡 LNG 加注业务，LNG 双燃料船在东南亚的加注保障继续加密<a class="cite-ref" href="#rss-7" data-target="rss-7" data-n="7">#7</a></div></div><div class="ai-md-item"><span class="ai-md-num">6</span><div class="ai-md-text"><strong>柔佛 LNG 加注码头推进</strong>：Muar LNG 加入 SEA-LNG 并推进 Johor 加注码头建设，与新加坡的加注布局形成区域呼应<a class="cite-ref" href="#rss-11" data-target="rss-11" data-n="11">#11</a></div></div><div class="ai-md-item"><span class="ai-md-num">7</span><div class="ai-md-text"><strong>香港新增 B24 生物燃料加注点</strong>：Swire Shipping 将香港纳入 B24 生物燃料加注地点。B24 指生物柴油与常规燃油的掺混比例，属即用型方案，不需要改动动力系统<a class="cite-ref" href="#rss-12" data-target="rss-12" data-n="12">#12</a></div></div><div class="ai-md-item"><span class="ai-md-num">8</span><div class="ai-md-text"><strong>海上风电场运维船加注合同</strong>：Peterson Energies 获得 OranjeWind 海上风电场 SOV 的加注服务合同，说明风电运维船队自身的燃料补给也被纳入低碳考量<a class="cite-ref" href="#rss-8" data-target="rss-8" data-n="8">#8</a><a class="cite-ref" href="#rss-10" data-target="rss-10" data-n="10">#10</a></div></div><div class="ai-md-item"><span class="ai-md-num">9</span><div class="ai-md-text"><strong>印尼氨出口租约签订</strong>：KSS Line 与印尼氨生产商签订租约，反映氨作为贸易货物的出口运输需求，与船用氨燃料加注无直接关系，氨燃料端本期无新增供给信号<a class="cite-ref" href="#rss-2" data-target="rss-2" data-n="2">#2</a></div></div><div class="ai-md-item"><span class="ai-md-num">10</span><div class="ai-md-text"><strong>欧盟重施 LNG 罐船制裁</strong>：欧盟在俄罗斯天然气交付之后，对三艘 LNG 运输船重新施加制裁，反映 LNG 贸易的合规与制裁风险仍在波动，会影响 LNG 船的航线与租约安排<a class="cite-ref" href="#rss-3" data-target="rss-3" data-n="3">#3</a></div></div></div>
+                    </div>
+                    <div class="ai-block">
+                        <div class="ai-block-title">四、能源分类</div>
+                        <div class="ai-block-content ai-md"><div class="ai-md-lead">甲醇条线呈现「船端已交付、产能端未落地」的不对等，LNG 加注是本期基础设施层最实的一条线<a class="cite-ref" href="#rss-6" data-target="rss-6" data-n="6">#6</a><a class="cite-ref" href="#rss-7" data-target="rss-7" data-n="7">#7</a></div><div class="ai-md-tablewrap"><table class="ai-md-table"><thead><tr><th>能源类型</th><th>本期动态</th><th>代表性事件</th><th>技术关注点</th></tr></thead><tbody><tr><td>甲醇</td><td>4 项</td><td>风助推甲醇双燃料矿砂船交付<a class="cite-ref" href="#rss-6" data-target="rss-6" data-n="6">#6</a>；印度 e-甲醇项目技术授权<a class="cite-ref" href="#rss-5" data-target="rss-5" data-n="5">#5</a></td><td>风助推与甲醇主机同船集成；电制甲醇产能与原料</td></tr><tr><td>氢</td><td>1 项</td><td>英国 Leith 探索绿氢与 e-甲醇生产<a class="cite-ref" href="#rss-9" data-target="rss-9" data-n="9">#9</a></td><td>绿氢制 e-甲醇的本地化生产，仍处探索阶段</td></tr><tr><td>氨</td><td>1 项</td><td>印尼氨生产商出口租约<a class="cite-ref" href="#rss-2" data-target="rss-2" data-n="2">#2</a></td><td>本期氨以贸易货物为主，燃料加注端无新增</td></tr><tr><td>LNG 与液化气体</td><td>3 项</td><td>新加坡 LNG 加注合资<a class="cite-ref" href="#rss-7" data-target="rss-7" data-n="7">#7</a>；柔佛 LNG 加注码头建设<a class="cite-ref" href="#rss-11" data-target="rss-11" data-n="11">#11</a></td><td>区域加注网络加密；LNG 贸易的制裁与合规波动<a class="cite-ref" href="#rss-3" data-target="rss-3" data-n="3">#3</a></td></tr><tr><td>风能与能效</td><td>2 项</td><td>风助推矿砂船交付<a class="cite-ref" href="#rss-6" data-target="rss-6" data-n="6">#6</a>；海上风电场运维船加注合同<a class="cite-ref" href="#rss-8" data-target="rss-8" data-n="8">#8</a><a class="cite-ref" href="#rss-10" data-target="rss-10" data-n="10">#10</a></td><td>风助推对燃油消耗与能效指数的实船贡献</td></tr><tr><td>生物燃料</td><td>1 项</td><td>香港新增 B24 生物燃料加注点<a class="cite-ref" href="#rss-12" data-target="rss-12" data-n="12">#12</a></td><td>B24 掺混比例的即用性与船上兼容性</td></tr></tbody></table></div><div class="ai-md-item"><span class="ai-md-num">1</span><div class="ai-md-text"><strong>甲醇供给端与船端成熟度不对等</strong>：本期 4 条甲醇相关资讯中，3 条在燃料供给端（印度 e-甲醇技术授权、英国 Leith 绿氢与 e-甲醇探索、废水制生物甲醇获资助），1 条在船端（矿砂船交付）。船端已有实船在运，产能端仍停在授权或探索，短期加注保障取决于项目落地<a class="cite-ref" href="#rss-4" data-target="rss-4" data-n="4">#4</a><a class="cite-ref" href="#rss-5" data-target="rss-5" data-n="5">#5</a><a class="cite-ref" href="#rss-6" data-target="rss-6" data-n="6">#6</a><a class="cite-ref" href="#rss-9" data-target="rss-9" data-n="9">#9</a></div></div><div class="ai-md-item"><span class="ai-md-num">2</span><div class="ai-md-text"><strong>LNG 仍是本期最实的加注线</strong>：新加坡合资与柔佛码头同期推进，是基础设施层面最有落点的动作；但欧盟对 LNG 罐船重新施加制裁，提示该路线的贸易合规风险在上升，LNG 双燃料方案的加注可得性与合规成本要分开评估<a class="cite-ref" href="#rss-3" data-target="rss-3" data-n="3">#3</a><a class="cite-ref" href="#rss-7" data-target="rss-7" data-n="7">#7</a><a class="cite-ref" href="#rss-11" data-target="rss-11" data-n="11">#11</a></div></div><div class="ai-md-item"><span class="ai-md-num">3</span><div class="ai-md-text"><strong>生物燃料走即用型补位路线</strong>：香港 B24 加注点表明生物燃料以掺混即用的方式在无需改造的动力系统上补位，这条线的技术焦点是掺混比例下的兼容性与稳定供应，而不是主机更换<a class="cite-ref" href="#rss-12" data-target="rss-12" data-n="12">#12</a></div></div><div class="ai-md-item"><span class="ai-md-num">4</span><div class="ai-md-text"><strong>氨与氢本期均停在早期</strong>：氨只有货物出口租约，没有船端应用或加注端的新增信号；氢只出现在 e-甲醇的上游环节。两条线本期均不具备进入设计固化的条件<a class="cite-ref" href="#rss-2" data-target="rss-2" data-n="2">#2</a><a class="cite-ref" href="#rss-9" data-target="rss-9" data-n="9">#9</a></div></div></div>
+                    </div>
+                    <div class="ai-block">
+                        <div class="ai-block-title">五、研发启示</div>
+                        <div class="ai-block-content ai-md"><div class="ai-md-lead">三条判断：组合方案优先评估，合规接口先于合规文本落地，绿色属性要可核验</div><div class="ai-md-item"><span class="ai-md-dot">●</span><div class="ai-md-text"><strong>技术选型</strong>：本期实船交付的是「风助推 + 甲醇双燃料」组合，而非单一路线。建议以该船型为参照，评估风助推装置（转子或翼帆）与甲醇双燃料主机、甲板甲醇管路、通风与泄放系统在总体布置上的相互占用，重点核验甲板气流对主机进气、烟囱排烟与吊装作业的影响，以及收放机构在进出港工况下的操作空间。动力侧优先按甲醇为主燃料的双燃料管系与阀组预留，避免单一燃料固化。依据是本期甲醇供给端三条信息（印度 e-甲醇技术授权、英国 Leith 探索、废水生物甲醇资助）都停在授权或探索阶段，2027 年前加注保障不确定。建议在下一个设计周期内完成一型存量船的风助推改装可行性核算。</div></div><div class="ai-md-item"><span class="ai-md-dot">●</span><div class="ai-md-text"><strong>标准与合规</strong>：IMO 净零框架本期未达成协议、妥协预期落在 2027 年，因此不要按某一年限值锁死方案。可执行的动作有三：一是在研船型的燃料全生命周期核算按含上游排放的最严口径留余量，双燃料舱容与管路预留定位为可迭代；二是船上燃料流量计量、燃料切换与留样记录按 FuelEU Maritime 年度申报口径预留数据接口，本期已有供应商把配额采购与合规管理做成服务；三是绿色船属性证明（燃料类型、能效指数、岸电接口）做成投标中可核验的文件，克莱佩达港 2027 年起的绿色船舶折扣依据的正是这类证明。</div></div><div class="ai-md-item"><span class="ai-md-dot">●</span><div class="ai-md-text"><strong>对标与竞争</strong>：船端「全球首艘风助推甲醇双燃料矿砂船」已由他厂交付，先发位置被占。同行正在补的两件事值得对照：LNG 加注由能源公司以合资形式在新加坡、柔佛布点，对 LNG 双燃料船订单形成支撑；港口端激励与以货主为锚的绿色航运走廊（伦敦港务局面向福特工厂）开始出现，绿色运力的需求方从船东扩展到货主。对本厂的含义是，报价文件需把可核验的绿色属性单列成页，并提前锁定风助推、甲醇管系与岸电接口的供应链。2027 年是多条线的交汇点（IMO 谈判、港口收费、FuelEU 申报年度），建议 2026 年内完成对应方案的冻结。</div></div></div>
+                    </div>
+                    </div>
+                </div>
+                <div class="section-divider rss-section">
+                    <div class="rss-section-header">
+                        <div class="rss-section-title">RSS 订阅更新</div>
+                        <div class="rss-section-count">22 条</div>
+                    </div>
+                    <div class="rss-feeds-grid">
+                    <div class="feed-group">
+                        <div class="feed-header">
+                            <div class="feed-name">替代燃料</div>
+                            <div class="feed-count">12 条</div>
+                        </div>
+                        <div class="rss-item" id="rss-1" data-cite="1">
+                            <div class="rss-meta"><span class="rss-time">12-18 04:20</span><span class="rss-author">Splash 247</span><span class="rss-author" style="color: #dc2626;">NEW</span><span class="rss-no" title="AI 正文可引用此编号">#1</span>
+                            </div>
+                            <div class="rss-title"><a href="https://splash247.com/bw-lpg-moves-to-buy-chartered-in-vlgc/" target="_blank" class="rss-link">BW LPG moves to buy chartered-in VLGC</a>
+                            </div>
+                            <div class="rss-title-zh">BW LPG着手购买租入的超大型气体运输船</div>
+                        </div>
+                        <div class="rss-item" id="rss-2" data-cite="2">
+                            <div class="rss-meta"><span class="rss-time">12-18 03:00</span><span class="rss-author">Splash 247</span><span class="rss-author" style="color: #dc2626;">NEW</span><span class="rss-no" title="AI 正文可引用此编号">#2</span>
+                            </div>
+                            <div class="rss-title"><a href="https://splash247.com/kss-line-scores-76m-charter-with-indonesian-ammonia-producer/" target="_blank" class="rss-link">KSS Line scores $76m charter with Indonesian ammonia producer</a>
+                            </div>
+                            <div class="rss-title-zh">KSS Line与印尼氨生产商签订7600万美元租船合同</div>
+                        </div>
+                        <div class="rss-item" id="rss-3" data-cite="3">
+                            <div class="rss-meta"><span class="rss-time">12-17 22:13</span><span class="rss-author">gCaptain</span><span class="rss-author" style="color: #dc2626;">NEW</span><span class="rss-no" title="AI 正文可引用此编号">#3</span>
+                            </div>
+                            <div class="rss-title"><a href="https://gcaptain.com/eu-reimposes-sanctions-on-three-lng-tankers-after-russian-gas-deliveries/" target="_blank" class="rss-link">EU Reimposes Sanctions on Three LNG Tankers After Russian Gas Deliveries</a>
+                            </div>
+                            <div class="rss-title-zh">欧盟在俄罗斯天然气交付后重新对三艘LNG运输船实施制裁</div>
+                        </div>
+                        <div class="rss-item" id="rss-4" data-cite="4">
+                            <div class="rss-meta"><span class="rss-time">12-17 21:03</span><span class="rss-author">Bunkerspot</span><span class="rss-author" style="color: #dc2626;">NEW</span><span class="rss-no" title="AI 正文可引用此编号">#4</span>
+                            </div>
+                            <div class="rss-title"><a href="https://ship.energy/information/wastewater-to-bio-methanol-project-receives-uk-funding-boost/" target="_blank" class="rss-link">Wastewater-to-bio-methanol project receives UK funding boost</a>
+                            </div>
+                            <div class="rss-title-zh">废水制生物甲醇项目获英国资金支持</div>
+                        </div>
+                        <div class="rss-item" id="rss-5" data-cite="5">
+                            <div class="rss-meta"><span class="rss-time">12-17 17:49</span><span class="rss-author">Bunkerspot</span><span class="rss-author" style="color: #dc2626;">NEW</span><span class="rss-no" title="AI 正文可引用此编号">#5</span>
+                            </div>
+                            <div class="rss-title"><a href="https://ship.energy/energy/mitsubishi-and-acme-group-ink-technology-licensing-agreements-for-indian-e-methanol-project/" target="_blank" class="rss-link">Mitsubishi and ACME Group ink technology licensing agreements for Indian e-methanol project</a>
+                            </div>
+                            <div class="rss-title-zh">三菱与ACME集团签署印度电子甲醇项目技术许可协议</div>
+                        </div>
+                        <div class="rss-item" id="rss-6" data-cite="6">
+                            <div class="rss-meta"><span class="rss-time">12-17 16:10</span><span class="rss-author">Seatrade Maritime</span><span class="rss-author" style="color: #dc2626;">NEW</span><span class="rss-no" title="AI 正文可引用此编号">#6</span>
+                            </div>
+                            <div class="rss-title"><a href="https://www.seatrade-maritime.com/dry-bulk/world-s-first-wind-assisted-methanol-dual-fuel-ore-carrier-delivered" target="_blank" class="rss-link">World&#x27;s first wind-assisted methanol dual-fuel ore carrier delivered</a>
+                            </div>
+                            <div class="rss-title-zh">全球首艘风力辅助甲醇双燃料矿砂船交付</div>
+                        </div>
+                        <div class="rss-item" id="rss-7" data-cite="7">
+                            <div class="rss-meta"><span class="rss-time">12-17 14:07</span><span class="rss-author">Manifold Times</span><span class="rss-author" style="color: #dc2626;">NEW</span><span class="rss-no" title="AI 正文可引用此编号">#7</span>
+                            </div>
+                            <div class="rss-title"><a href="https://www.manifoldtimes.com/news/totalenergies-sembcorp-form-joint-venture-to-develop-lng-bunkering-in-singapore/" target="_blank" class="rss-link">TotalEnergies, Sembcorp form joint venture to develop LNG bunkering in Singapore</a>
+                            </div>
+                            <div class="rss-title-zh">道达尔能源与胜科成立合资企业，在新加坡开发LNG加注业务</div>
+                        </div>
+                        <div class="rss-item" id="rss-8" data-cite="8">
+                            <div class="rss-meta"><span class="rss-time">12-17 14:05</span><span class="rss-author">Manifold Times</span><span class="rss-author" style="color: #dc2626;">NEW</span><span class="rss-no" title="AI 正文可引用此编号">#8</span>
+                            </div>
+                            <div class="rss-title"><a href="https://www.manifoldtimes.com/news/peterson-energies-secures-bunkering-contract-for-oranjewind-offshore-wind-farm/" target="_blank" class="rss-link">Peterson Energies secures bunkering contract for OranjeWind offshore wind farm</a>
+                            </div>
+                            <div class="rss-title-zh">Peterson Energies获得OranjeWind海上风电场加注合同</div>
+                        </div>
+                        <div class="rss-item" id="rss-9" data-cite="9">
+                            <div class="rss-meta"><span class="rss-time">12-17 13:49</span><span class="rss-author">Manifold Times</span><span class="rss-author" style="color: #dc2626;">NEW</span><span class="rss-no" title="AI 正文可引用此编号">#9</span>
+                            </div>
+                            <div class="rss-title"><a href="https://www.manifoldtimes.com/news/uk-consortium-to-explore-green-hydrogen-and-e-methanol-production-for-shipping-in-leith/" target="_blank" class="rss-link">UK: Consortium to explore green hydrogen and e-methanol production for shipping in Leith</a>
+                            </div>
+                            <div class="rss-title-zh">英国：联合体将探索在利斯生产用于航运的绿氢和电子甲醇</div>
+                        </div>
+                        <div class="rss-item" id="rss-10" data-cite="10">
+                            <div class="rss-meta"><span class="rss-time">12-17 01:14</span><span class="rss-author">Bunkerspot</span><span class="rss-author" style="color: #dc2626;">NEW</span><span class="rss-no" title="AI 正文可引用此编号">#10</span>
+                            </div>
+                            <div class="rss-title"><a href="https://ship.energy/energy/peterson-energies-awarded-contract-to-provide-bunkering-services-for-oranjewind-sov/" target="_blank" class="rss-link">Peterson Energies awarded contract to provide bunkering services for OranjeWind SOV</a>
+                            </div>
+                            <div class="rss-title-zh">Peterson Energies获授合同，为OranjeWind SOV提供加注服务</div>
+                        </div>
+                        <div class="rss-item" id="rss-11" data-cite="11">
+                            <div class="rss-meta"><span class="rss-time">12-16 14:01</span><span class="rss-author">Manifold Times</span><span class="rss-author" style="color: #dc2626;">NEW</span><span class="rss-no" title="AI 正文可引用此编号">#11</span>
+                            </div>
+                            <div class="rss-title"><a href="https://www.manifoldtimes.com/news/muar-lng-joins-sea-lng-as-it-develops-johor-bunkering-terminal/" target="_blank" class="rss-link">Muar LNG joins SEA-LNG as it develops Johor bunkering terminal</a>
+                            </div>
+                            <div class="rss-title-zh">Muar LNG加入SEA-LNG，同时开发柔佛加注终端</div>
+                        </div>
+                        <div class="rss-item" id="rss-12" data-cite="12">
+                            <div class="rss-meta"><span class="rss-time">12-16 13:59</span><span class="rss-author">Manifold Times</span><span class="rss-author" style="color: #dc2626;">NEW</span><span class="rss-no" title="AI 正文可引用此编号">#12</span>
+                            </div>
+                            <div class="rss-title"><a href="https://www.manifoldtimes.com/news/swire-shipping-adds-hong-kong-as-b24-biofuel-bunkering-location/" target="_blank" class="rss-link">Swire Shipping adds Hong Kong as B24 biofuel bunkering location</a>
+                            </div>
+                            <div class="rss-title-zh">太古轮船将香港新增为B24生物燃料加注地点</div>
+                        </div>
+                    </div>
+                    <div class="feed-group">
+                        <div class="feed-header">
+                            <div class="feed-name">法规规范</div>
+                            <div class="feed-count">5 条</div>
+                        </div>
+                        <div class="rss-item" id="rss-13" data-cite="13">
+                            <div class="rss-meta"><span class="rss-time">12-18 08:51</span><span class="rss-author">The Maritime Executive</span><span class="rss-author" style="color: #dc2626;">NEW</span><span class="rss-no" title="AI 正文可引用此编号">#13</span>
+                            </div>
+                            <div class="rss-title"><a href="https://maritime-executive.com/article/greek-company-pleads-guilty-to-us-marpol-count-and-ordered-to-pay-2m-fine" target="_blank" class="rss-link">Greek Company Pleads Guilty to US MARPOL Count and Ordered to Pay $2M Fine</a>
+                            </div>
+                            <div class="rss-title-zh">希腊公司就美国MARPOL指控认罪并被判支付200万美元罚款</div>
+                        </div>
+                        <div class="rss-item" id="rss-14" data-cite="14">
+                            <div class="rss-meta"><span class="rss-time">12-18 06:00</span><span class="rss-author">Hellenic Shipping News</span><span class="rss-author" style="color: #dc2626;">NEW</span><span class="rss-no" title="AI 正文可引用此编号">#14</span>
+                            </div>
+                            <div class="rss-title"><a href="https://www.hellenicshippingnews.com/imo-no-net-zero-framework-agreement-but-prospects-of-a-new-compromise-in-2027/" target="_blank" class="rss-link">IMO: No Net-Zero Framework Agreement, but Prospects of a New Compromise in 2027</a>
+                            </div>
+                            <div class="rss-title-zh">国际海事组织：未达成净零框架协议，但2027年有望达成新妥协</div>
+                        </div>
+                        <div class="rss-item" id="rss-15" data-cite="15">
+                            <div class="rss-meta"><span class="rss-time">12-17 17:54</span><span class="rss-author">Bunkerspot</span><span class="rss-author" style="color: #dc2626;">NEW</span><span class="rss-no" title="AI 正文可引用此编号">#15</span>
+                            </div>
+                            <div class="rss-title"><a href="https://ship.energy/information/fund-dedicated-to-european-maritime-decarbonisation-reaches-e87-million-at-first-close/" target="_blank" class="rss-link">Fund dedicated to European maritime decarbonisation reaches €87 million at first close</a>
+                            </div>
+                            <div class="rss-title-zh">专注欧洲海事脱碳的基金首次关闭时达到8700万欧元</div>
+                        </div>
+                        <div class="rss-item" id="rss-16" data-cite="16">
+                            <div class="rss-meta"><span class="rss-time">12-16 16:01</span><span class="rss-author">Seatrade Maritime</span><span class="rss-author" style="color: #dc2626;">NEW</span><span class="rss-no" title="AI 正文可引用此编号">#16</span>
+                            </div>
+                            <div class="rss-title"><a href="https://www.seatrade-maritime.com/crewing/imo-calls-on-seafarers-to-share-experiences-of-harassment-at-sea" target="_blank" class="rss-link">IMO calls on seafarers to share experiences of harassment at sea</a>
+                            </div>
+                            <div class="rss-title-zh">国际海事组织呼吁海员分享海上骚扰经历</div>
+                        </div>
+                        <div class="rss-item" id="rss-17" data-cite="17">
+                            <div class="rss-meta"><span class="rss-time">12-16 14:35</span><span class="rss-author">Manifold Times</span><span class="rss-author" style="color: #dc2626;">NEW</span><span class="rss-no" title="AI 正文可引用此编号">#17</span>
+                            </div>
+                            <div class="rss-title"><a href="https://www.manifoldtimes.com/news/sing-fuels-expands-into-emissions-allowance-procurement-and-fueleu-maritime-compliance/" target="_blank" class="rss-link">Sing Fuels expands into emissions allowance procurement and FuelEU Maritime compliance</a>
+                            </div>
+                            <div class="rss-title-zh">Sing Fuels拓展排放配额采购和FuelEU Maritime合规业务</div>
+                        </div>
+                    </div>
+                    <div class="feed-group">
+                        <div class="feed-header">
+                            <div class="feed-name">企业动态</div>
+                            <div class="feed-count">2 条</div>
+                        </div>
+                        <div class="rss-item" id="rss-18" data-cite="18">
+                            <div class="rss-meta"><span class="rss-time">12-18 09:31</span><span class="rss-author">The Maritime Executive</span><span class="rss-author" style="color: #dc2626;">NEW</span><span class="rss-no" title="AI 正文可引用此编号">#18</span>
+                            </div>
+                            <div class="rss-title"><a href="https://maritime-executive.com/article/cma-cgm-terminal-jv-plans-1b-expansion-of-los-angeles-terminal" target="_blank" class="rss-link">CMA CGM Terminal JV Plans $1B Expansion of Los Angeles Terminal</a>
+                            </div>
+                            <div class="rss-title-zh">达飞轮船码头合资企业计划斥资10亿美元扩建洛杉矶码头</div>
+                        </div>
+                        <div class="rss-item" id="rss-19" data-cite="19">
+                            <div class="rss-meta"><span class="rss-time">12-18 05:17</span><span class="rss-author">gCaptain</span><span class="rss-author" style="color: #dc2626;">NEW</span><span class="rss-no" title="AI 正文可引用此编号">#19</span>
+                            </div>
+                            <div class="rss-title"><a href="https://gcaptain.com/cma-cgm-unveils-1-billion-plan-to-expand-pier-300-at-port-of-los-angeles/" target="_blank" class="rss-link">CMA CGM Unveils $1 Billion Plan to Expand Pier 300 at Port of Los Angeles</a>
+                            </div>
+                            <div class="rss-title-zh">达飞轮船公布10亿美元计划，扩建洛杉矶港300号码头</div>
+                        </div>
+                    </div>
+                    <div class="feed-group">
+                        <div class="feed-header">
+                            <div class="feed-name">船级社规范</div>
+                            <div class="feed-count">1 条</div>
+                        </div>
+                        <div class="rss-item" id="rss-20" data-cite="20">
+                            <div class="rss-meta"><span class="rss-time">12-17 13:46</span><span class="rss-author">Manifold Times</span><span class="rss-author" style="color: #dc2626;">NEW</span><span class="rss-no" title="AI 正文可引用此编号">#20</span>
+                            </div>
+                            <div class="rss-title"><a href="https://www.manifoldtimes.com/news/klaipeda-port-to-introduce-new-infrastructure-charges-and-green-ship-discounts-in-2027/" target="_blank" class="rss-link">Klaipėda Port to introduce new infrastructure charges and green ship discounts in 2027</a>
+                            </div>
+                            <div class="rss-title-zh">克莱佩达港将于2027年引入新基础设施收费和绿色船舶折扣</div>
+                        </div>
+                    </div>
+                    <div class="feed-group">
+                        <div class="feed-header">
+                            <div class="feed-name">节能减排</div>
+                            <div class="feed-count">1 条</div>
+                        </div>
+                        <div class="rss-item" id="rss-21" data-cite="21">
+                            <div class="rss-meta"><span class="rss-time">12-18 02:50</span><span class="rss-author">gCaptain</span><span class="rss-author" style="color: #dc2626;">NEW</span><span class="rss-no" title="AI 正文可引用此编号">#21</span>
+                            </div>
+                            <div class="rss-title"><a href="https://gcaptain.com/u-s-sanctions-bahamas-drug-network-accused-of-using-commercial-ships-to-move-cocaine/" target="_blank" class="rss-link">U.S. Sanctions Bahamas Drug Network Accused of Using Commercial Ships to Move Cocaine</a>
+                            </div>
+                            <div class="rss-title-zh">美国制裁被控利用商船运输可卡因的巴哈马贩毒网络</div>
+                        </div>
+                    </div>
+                    <div class="feed-group">
+                        <div class="feed-header">
+                            <div class="feed-name">绿色船舶与市场</div>
+                            <div class="feed-count">1 条</div>
+                        </div>
+                        <div class="rss-item" id="rss-22" data-cite="22">
+                            <div class="rss-meta"><span class="rss-time">12-17 19:19</span><span class="rss-author">Bunkerspot</span><span class="rss-author" style="color: #dc2626;">NEW</span><span class="rss-no" title="AI 正文可引用此编号">#22</span>
+                            </div>
+                            <div class="rss-title"><a href="https://ship.energy/energy/port-of-london-authority-to-explore-green-shipping-corridor-for-ford-automotive-factory/" target="_blank" class="rss-link">Port of London Authority to explore green shipping corridor for Ford automotive factory</a>
+                            </div>
+                            <div class="rss-title-zh">伦敦港务局将探索为福特汽车工厂建设绿色航运走廊</div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer">
+                <div class="footer-content">
+                    由 <span class="project-name">船舶低碳情报双周报</span> 生成 ·
+                    <a href="https://github.com/sansan0/TrendRadar" target="_blank" class="footer-link">
+                        基于 TrendRadar 开源项目
+                    </a>
+                    <br>
+                    <span style="color: #ea580c; font-weight: 500;">
+                        发现新版本 6.12.0，当前版本 6.11.0
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="fab-bar">
+            <button class="fab-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="返回顶部">↑</button>
+            <button class="fab-btn fab-help">
+                <span>?</span>
+                <div class="fab-tooltip">
+                    <div class="tip-row"><span>切换宽屏</span><span class="tip-key">W</span></div>
+                    <div class="tip-row"><span>暗色模式</span><span class="tip-key">D</span></div>
+                    <div class="tip-row"><span>搜索</span><span class="tip-key">/</span></div>
+                    <div class="tip-row"><span>上一个 Tab</span><span class="tip-key">←</span></div>
+                    <div class="tip-row"><span>下一个 Tab</span><span class="tip-key">→</span></div>
+                    <div class="tip-row"><span>序号可复制</span><span class="tip-key">点击</span></div>
+                </div>
+            </button>
+        </div>
+
+        <script>
+            // ===== 浏览器增强功能 =====
+
+            function toggleWideMode() {
+                document.body.classList.toggle('wide-mode');
+                var isWide = document.body.classList.contains('wide-mode');
+                try { localStorage.setItem('trendradar-wide-mode', isWide ? '1' : '0'); } catch(e) {}
+                var btn = document.querySelector('.toggle-wide-btn');
+                if (btn) btn.textContent = isWide ? '⊡' : '⛶';
+                initTabVisibility();
+                initCollapseVisibility();
+                initStandaloneTabVisibility();
+            }
+
+            function toggleDarkMode() {
+                var isDark = document.body.classList.toggle('dark-mode');
+                try { localStorage.setItem('trendradar-dark-mode', isDark ? '1' : '0'); } catch(e) {}
+                var btn = document.querySelector('.toggle-dark-btn');
+                if (btn) btn.textContent = isDark ? '☀' : '☽';
+            }
+
+            function initTabScroll(tabBar) {
+                var wrapper = tabBar.closest('.tab-bar-wrapper') || tabBar.parentNode;
+                var leftArrow = wrapper.querySelector('.tab-arrow-left');
+                var rightArrow = wrapper.querySelector('.tab-arrow-right');
+                var indicator = wrapper.querySelector('.tab-scroll-indicator');
+                if (!leftArrow) {
+                    leftArrow = document.createElement('button');
+                    leftArrow.className = 'tab-arrow tab-arrow-left';
+                    leftArrow.innerHTML = '‹';
+                    rightArrow = document.createElement('button');
+                    rightArrow.className = 'tab-arrow tab-arrow-right';
+                    rightArrow.innerHTML = '›';
+                    indicator = document.createElement('div');
+                    indicator.className = 'tab-scroll-indicator';
+                    wrapper.insertBefore(leftArrow, tabBar);
+                    tabBar.after(rightArrow);
+                    wrapper.appendChild(indicator);
+                }
+                var scrollStep = 200;
+                leftArrow.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    tabBar.scrollBy({ left: -scrollStep, behavior: 'smooth' });
+                });
+                rightArrow.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    tabBar.scrollBy({ left: scrollStep, behavior: 'smooth' });
+                });
+                function updateArrows() {
+                    var sl = tabBar.scrollLeft;
+                    var sw = tabBar.scrollWidth;
+                    var cw = tabBar.clientWidth;
+                    var noOverflow = sw <= cw + 1;
+                    var atStart = sl <= 1;
+                    var atEnd = sl + cw >= sw - 1;
+                    leftArrow.classList.toggle('visible', !noOverflow && !atStart);
+                    rightArrow.classList.toggle('visible', !noOverflow && !atEnd);
+                    tabBar.classList.toggle('scroll-start', atStart);
+                    tabBar.classList.toggle('scroll-end', atEnd);
+                    tabBar.classList.toggle('no-overflow', noOverflow);
+                    var progress = noOverflow ? 0 : sl / (sw - cw);
+                    indicator.style.width = (progress * 100) + '%';
+                }
+                tabBar.addEventListener('scroll', updateArrows, { passive: true });
+                tabBar.addEventListener('wheel', function(e) {
+                    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+                        tabBar.scrollLeft += e.deltaY;
+                        e.preventDefault();
+                    }
+                }, { passive: false });
+                updateArrows();
+                new ResizeObserver(updateArrows).observe(tabBar);
+            }
+
+            function initTabs() {
+                var wrapper = document.querySelector('.tab-bar-wrapper');
+                var tabBar = wrapper ? wrapper.querySelector('.tab-bar') : null;
+                if (!tabBar) return;
+                var tabs = tabBar.querySelectorAll('.tab-btn');
+                var groups = document.querySelectorAll('.word-group[data-tab-index]');
+                initTabVisibility();
+                initTabScroll(tabBar);
+
+                function activateTab(index, scroll) {
+                    tabs.forEach(function(t) { t.classList.remove('active'); });
+                    if (index === 'all') {
+                        var allBtn = tabBar.querySelector('[data-tab-index="all"]');
+                        if (allBtn) {
+                            allBtn.classList.add('active');
+                            if (scroll !== false) allBtn.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+                        }
+                        groups.forEach(function(g) { g.style.display = ''; });
+                        try { history.replaceState(null, '', '#all'); } catch(e) {}
+                        return;
+                    }
+                    var idx = parseInt(index);
+                    tabs.forEach(function(t) {
+                        if (parseInt(t.dataset.tabIndex) === idx) t.classList.add('active');
+                    });
+                    if (document.body.classList.contains('wide-mode') && !wrapper.classList.contains('tab-hidden')) {
+                        groups.forEach(function(g) {
+                            g.style.display = (parseInt(g.dataset.tabIndex) === idx) ? '' : 'none';
+                        });
+                    }
+                    var activeBtn = tabBar.querySelector('.tab-btn.active');
+                    if (scroll !== false && activeBtn) activeBtn.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+                    try { history.replaceState(null, '', '#tab-' + idx); } catch(e) {}
+                }
+
+                tabs.forEach(function(tab) {
+                    tab.addEventListener('click', function() {
+                        var idx = tab.dataset.tabIndex;
+                        activateTab(idx === 'all' ? 'all' : parseInt(idx));
+                    });
+                });
+
+                tabBar.addEventListener('keydown', function(e) {
+                    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                        var tabsArr = Array.from(tabs);
+                        var ci = tabsArr.findIndex(function(t) { return t.classList.contains('active'); });
+                        var dir = e.key === 'ArrowRight' ? 1 : -1;
+                        var ni = Math.max(0, Math.min(tabsArr.length - 1, ci + dir));
+                        var nt = tabsArr[ni];
+                        activateTab(nt.dataset.tabIndex === 'all' ? 'all' : parseInt(nt.dataset.tabIndex));
+                        nt.focus();
+                        e.preventDefault();
+                    }
+                });
+
+                var hash = window.location.hash;
+                if (hash === '#all') { activateTab('all'); }
+                else if (hash.indexOf('#tab-') === 0) { activateTab(parseInt(hash.replace('#tab-', ''))); }
+                else { activateTab(0, false); }
+            }
+
+            function initTabVisibility() {
+                var wrapper = document.querySelector('.tab-bar-wrapper');
+                if (!wrapper) return;
+                var tabBar = wrapper.querySelector('.tab-bar');
+                var groups = document.querySelectorAll('.word-group[data-tab-index]');
+                var isWide = document.body.classList.contains('wide-mode');
+                if (!isWide || groups.length <= 2) {
+                    wrapper.classList.add('tab-hidden');
+                    groups.forEach(function(g) { g.style.display = ''; });
+                } else {
+                    wrapper.classList.remove('tab-hidden');
+                    var activeTab = tabBar.querySelector('.tab-btn.active');
+                    if (activeTab) { activeTab.click(); }
+                    else {
+                        var firstTab = tabBar.querySelector('.tab-btn[data-tab-index="0"]');
+                        if (firstTab) firstTab.click();
+                    }
+                }
+            }
+
+            // ★补丁I：搜索加可见反馈 —— 命中计数 / 高亮 / 空分组隐藏 / 一键跳转
+            //   原版只做「不匹配就 display:none」；而 AI 双周报不参与搜索又占着
+            //   页面最上方，于是打字时眼前毫无变化，观感成了「搜索没反应」。
+            var handleSearch = (function() {
+                var timer = null;
+
+                function titleText(item, titleSelector) {
+                    var el = item.querySelector(titleSelector);
+                    return el ? (el.textContent || '') : '';
+                }
+
+                function visibleCount(group) {
+                    var n = 0;
+                    group.querySelectorAll('.rss-item, .news-item').forEach(function(el) {
+                        if (el.style.display !== 'none') n++;
+                    });
+                    return n;
+                }
+
+                // 分组计数：过滤时显示「命中 N 条」，清空后还原原文
+                // ★补丁J：中英同义词别名表
+                //   报告里的中文词几乎都来自 AI 双周报的概括（如「氨动力散货船」），
+                //   而 RSS 原标题是英文（ammonia-powered bulker），纯子串匹配必然 0 命中。
+                //   每组是一个「同义簇」：命中任一成员，整组词一起参与检索。
+                //   要加词，直接往对应数组里追加即可，中英文词条都行。
+                var SEARCH_SYNONYMS = [
+                    ["氨燃料", "氨动力", "氨", "ammonia", "nh3", "ammonia-powered", "ammonia-fuelled", "ammonia bunkering"],
+                    ["甲醇", "绿色甲醇", "甲醇加注", "methanol", "e-methanol", "bio-methanol", "green methanol"],
+                    ["散货船", "干散货船", "bulker", "bulkers", "bulk carrier", "dry bulk", "dry cargo"],
+                    ["液化天然气", "lng", "liquefied natural gas", "bio-lng", "lbm", "biomethane", "bio-methane", "生物甲烷"],
+                    ["氢", "氢燃料", "氢能", "氢动力", "hydrogen", "h2"],
+                    ["加注", "加注作业", "燃料加注", "bunkering", "bunkering operation", "fuel supply"],
+                    ["岸电", "shore power", "cold ironing", "onshore power"],
+                    ["能效", "能效指数", "eedi", "eexi", "cii", "energy efficiency", "carbon intensity indicator"],
+                    ["风助推进", "风力助推", "转子帆", "旋筒风帆", "风帆", "wind-assisted propulsion", "rotor sail", "rotor sails", "flettner"],
+                    ["碳捕集", "碳捕集封存", "ccs", "ccus", "carbon capture"],
+                    ["脱碳", "温室气体", "净零", "减排", "碳排放", "ghg", "greenhouse gas", "net-zero", "net zero", "decarbonisation", "decarbonization"],
+                    ["国际海事组织", "imo", "marpol"],
+                    ["欧盟碳市场", "eu ets", "emissions trading system"],
+                    ["船用燃料", "燃料油", "marine fuel", "fuel oil", "vlsfo", "iso 8217"],
+                    ["核动力", "海上核能", "浮动核电站", "nuclear", "nuclear power", "smr"],
+                    ["电池动力", "电池", "纯电动", "混合动力", "燃料电池", "battery", "batteries", "hybrid-electric", "hybrid propulsion", "fuel cell", "fuel cells"],
+                    ["乙醇", "燃料乙醇", "生物乙醇", "乙醇燃料", "乙醇加注", "ethanol", "bioethanol", "bio-ethanol", "e-ethanol", "ethyl alcohol"],
+                    ["生物燃料", "biofuel", "biofuels", "biodiesel", "fame", "hvo"],
+                    ["船级社", "中国船级社", "classification society", "class society", "abs", "dnv", "classnk", "nkk", "bureau veritas", "lloyd's register"],
+                    ["碳税", "碳价", "carbon tax", "carbon price", "carbon levy"],
+                    ["双燃料", "dual-fuel", "dual fuel"]
+                ];
+
+                function _isCJK(s) {
+                    return /[一-龥]/.test(s);
+                }
+
+                // ★补丁J-r2：拉丁词「整词」判定。
+                //   原来用 indexOf 子串匹配，会踩两个坑：
+                //     ① methanol 里含 ethanol 这七个字母 —— 搜 ethanol 会把甲醇新闻全带出来；
+                //     ② abs 是船级社，但 absolute / absorb 也会被当成命中。
+                //   这里改成扫一遍字符串、要求前后是首尾或非字母数字，
+                //   顺带允许尾部一个 s（bunkerings / bioethanols）。
+                function _wHits(text, term) {
+                    if (!text || !term) { return false; }
+                    text = text.toLowerCase();
+                    term = term.toLowerCase();
+                    var i = text.indexOf(term);
+                    while (i !== -1) {
+                        var b = i === 0 ? '' : text.charAt(i - 1);
+                        var a = i + term.length >= text.length ? '' : text.charAt(i + term.length);
+                        var okB = b === '' || !/[a-z0-9]/.test(b);
+                        var okA = a === '' || !/[a-z0-9]/.test(a) || a === 's';
+                        if (okB && okA) { return true; }
+                        i = text.indexOf(term, i + 1);
+                    }
+                    return false;
+                }
+
+                // 单个词条是否「触发」本组：中文双向包含；拉丁文按整词判定
+                function _memberHits(m, q) {
+                    if (!m || !q) return false;
+                    if (m === q) return true;
+                    if (_isCJK(m) || _isCJK(q)) return m.indexOf(q) !== -1 || q.indexOf(m) !== -1;
+                    return _wHits(m, q) || _wHits(q, m);
+                }
+
+                // 由查询词展开出的检索词表；没命中任何同义簇时就只有它自己
+                function _qTerms(q) {
+                    if (!q) return [];
+                    var terms = [q];
+                    var seen = {};
+                    seen[q] = 1;
+                    SEARCH_SYNONYMS.forEach(function(group) {
+                        var on = group.some(function(m) { return _memberHits(m, q); });
+                        if (!on) return;
+                        group.forEach(function(m) {
+                            var t = m.toLowerCase();
+                            if (!seen[t]) { seen[t] = 1; terms.push(t); }
+                        });
+                    });
+                    return terms;
+                }
+
+                // 展开出的、不是原查询词的那部分（用来写提示文案）
+                function _extraTerms(terms, q) {
+                    var out = [];
+                    for (var i = 0; i < terms.length; i++) {
+                        if (terms[i] !== q) out.push(terms[i]);
+                    }
+                    return out;
+                }
+
+                // 标题命中哪个检索词：返回命中的那个词，没命中返回空串
+                // ★补丁J-r2：拉丁词走整词判定，避免 ethanol 命中 methanol
+                function _firstHit(title, terms) {
+                    var low = (title || '').toLowerCase();
+                    for (var i = 0; i < terms.length; i++) {
+                        var t = terms[i];
+                        if (_isCJK(t) ? low.indexOf(t) !== -1 : _wHits(low, t)) return t;
+                    }
+                    return "";
+                }
+
+                // 提示文案里的词表缩写：最多列 4 个，多了加「等」
+                function _synBrief(list) {
+                    var show = list.slice(0, 4);
+                    return show.join(' / ') + (list.length > show.length ? ' 等' : '');
+                }
+
+                function applyGroup(group, countSelector, filtering) {
+                    var countEl = group.querySelector(countSelector);
+                    if (countEl && countEl.dataset.fullCount === undefined) {
+                        countEl.dataset.fullCount = countEl.textContent;
+                    }
+                    if (!filtering) {
+                        group.style.display = '';
+                        if (countEl) countEl.textContent = countEl.dataset.fullCount;
+                        return;
+                    }
+                    var n = visibleCount(group);
+                    group.style.display = n > 0 ? '' : 'none';
+                    if (countEl) countEl.textContent = n > 0 ? ('命中 ' + n + ' 条') : '0 条';
+                }
+
+                function applySectionCount(total, filtering) {
+                    var el = document.querySelector('.rss-section-count');
+                    if (!el) return;
+                    if (el.dataset.fullCount === undefined) el.dataset.fullCount = el.textContent;
+                    el.textContent = filtering ? ('命中 ' + total + ' 条') : el.dataset.fullCount;
+                }
+
+                return function(query) {
+                    clearTimeout(timer);
+                    timer = setTimeout(function() {
+                        var raw = (query || '').trim();
+                        var q = raw.toLowerCase();
+                        var terms = _qTerms(q);           // ★补丁J：展开中英同义词
+                        var triedSyn = _extraTerms(terms, q);
+                        var usedSyn = {};                 // ★补丁J：真的命中的同义词
+                        var hits = [];
+                        var rssHits = 0;
+
+                        document.querySelectorAll('.news-item').forEach(function(item) {
+                            if (!q) {
+                                item.style.display = '';
+                                item.classList.remove('search-hit');
+                                return;
+                            }
+                            var hitTerm = _firstHit(titleText(item, '.news-title'), terms);
+                            var ok = hitTerm !== '';
+                            if (ok && hitTerm !== q) usedSyn[hitTerm] = 1;
+                            item.style.display = ok ? '' : 'none';
+                            if (ok) { item.classList.add('search-hit'); hits.push(item); }
+                            else { item.classList.remove('search-hit'); }
+                        });
+
+                        document.querySelectorAll('.rss-item').forEach(function(item) {
+                            if (!q) {
+                                item.style.display = '';
+                                item.classList.remove('search-hit');
+                                return;
+                            }
+                            var hitTerm = _firstHit(titleText(item, '.rss-title'), terms);
+                            var ok = hitTerm !== '';
+                            if (ok && hitTerm !== q) usedSyn[hitTerm] = 1;
+                            item.style.display = ok ? '' : 'none';
+                            if (ok) {
+                                item.classList.add('search-hit');
+                                hits.push(item);
+                                rssHits++;
+                            } else {
+                                item.classList.remove('search-hit');
+                            }
+                        });
+
+                        document.querySelectorAll('.feed-group').forEach(function(g) {
+                            applyGroup(g, '.feed-count', !!q);
+                        });
+                        document.querySelectorAll('.word-group').forEach(function(g) {
+                            applyGroup(g, '.word-count', !!q);
+                        });
+                        applySectionCount(rssHits, !!q);
+
+                        var hint = document.getElementById('search-hint');
+                        if (!hint) return;
+                        hint.className = 'search-hint';
+                        hint.textContent = '';
+                        if (!q) return;
+
+                        // ★补丁J：提示文案把「同义词」也说清楚
+                        hint.className = 'search-hint show';
+                        if (hits.length === 0) {
+                            hint.appendChild(document.createTextNode('未命中「' + raw + '」'));
+                            if (triedSyn.length) {
+                                hint.appendChild(document.createTextNode(' · 已试同义词 '));
+                                var tEl = document.createElement('b');
+                                tEl.textContent = _synBrief(triedSyn);
+                                hint.appendChild(tEl);
+                            }
+                            hint.appendChild(document.createTextNode(' · 只搜下方 RSS 条目标题，上方 AI 双周报不参与'));
+                            return;
+                        }
+                        hint.appendChild(document.createTextNode('命中 '));
+                        var strong = document.createElement('b');
+                        strong.textContent = String(hits.length);
+                        hint.appendChild(strong);
+                        hint.appendChild(document.createTextNode(' 条（仅下方 RSS 条目标题）'));
+                        var syns = Object.keys(usedSyn);
+                        if (syns.length) {
+                            hint.appendChild(document.createTextNode(' · 同义词 '));
+                            var sEl = document.createElement('b');
+                            sEl.textContent = _synBrief(syns);
+                            hint.appendChild(sEl);
+                            hint.appendChild(document.createTextNode(' 一并检索'));
+                        }
+                        var jump = document.createElement('span');
+                        jump.className = 'search-jump';
+                        jump.textContent = ' · 跳到第一条 ↓';
+                        jump.addEventListener('click', function() {
+                            hits[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        });
+                        hint.appendChild(jump);
+                    }, 200);
+                };
+            })();
+
+            function initBackToTop() {
+                var fabBar = document.querySelector('.fab-bar');
+                if (!fabBar) return;
+                var ticking = false;
+                window.addEventListener('scroll', function() {
+                    if (!ticking) {
+                        requestAnimationFrame(function() {
+                            fabBar.classList.toggle('visible', window.scrollY > 300);
+                            ticking = false;
+                        });
+                        ticking = true;
+                    }
+                });
+            }
+
+            function initCollapse() {
+                document.querySelectorAll('.word-header').forEach(function(header) {
+                    header.addEventListener('click', function() {
+                        var wrapper = document.querySelector('.tab-bar-wrapper');
+                        if (document.body.classList.contains('wide-mode') && wrapper && !wrapper.classList.contains('tab-hidden')) return;
+                        var group = header.closest('.word-group');
+                        if (group) group.classList.toggle('collapsed');
+                    });
+                });
+                initCollapseVisibility();
+            }
+
+            function initCollapseVisibility() {
+                var headers = document.querySelectorAll('.word-header');
+                var wrapper = document.querySelector('.tab-bar-wrapper');
+                var isTabMode = document.body.classList.contains('wide-mode') && wrapper && !wrapper.classList.contains('tab-hidden');
+                headers.forEach(function(h) {
+                    if (isTabMode) { h.classList.remove('collapsible'); }
+                    else { h.classList.add('collapsible'); }
+                });
+                if (isTabMode) {
+                    document.querySelectorAll('.word-group.collapsed').forEach(function(g) {
+                        g.classList.remove('collapsed');
+                    });
+                }
+            }
+
+            // 独立展示区 Tab 切换
+            function initStandaloneTabs() {
+                var tabBar = document.querySelector('.standalone-tab-bar');
+                if (!tabBar) return;
+                var groups = document.querySelectorAll('.standalone-group[data-standalone-tab]');
+                var btns = tabBar.querySelectorAll('.tab-btn[data-standalone-tab]');
+                initTabScroll(tabBar);
+
+                function activateStandaloneTab(val) {
+                    btns.forEach(function(b) {
+                        var bVal = b.getAttribute('data-standalone-tab');
+                        b.classList.toggle('active', bVal === String(val));
+                    });
+                    groups.forEach(function(g) {
+                        var gVal = g.getAttribute('data-standalone-tab');
+                        g.style.display = (val === 'all' || gVal === String(val)) ? '' : 'none';
+                    });
+                }
+
+                btns.forEach(function(btn) {
+                    btn.addEventListener('click', function() {
+                        activateStandaloneTab(btn.getAttribute('data-standalone-tab'));
+                    });
+                });
+
+                // 初始状态
+                initStandaloneTabVisibility();
+            }
+
+            function initStandaloneTabVisibility() {
+                var tabBar = document.querySelector('.standalone-tab-bar');
+                if (!tabBar) return;
+                var groups = document.querySelectorAll('.standalone-group[data-standalone-tab]');
+                var isWide = document.body.classList.contains('wide-mode');
+                if (!isWide || groups.length <= 1) {
+                    tabBar.classList.add('tab-hidden');
+                    groups.forEach(function(g) { g.style.display = ''; });
+                } else {
+                    tabBar.classList.remove('tab-hidden');
+                    var activeBtn = tabBar.querySelector('.tab-btn.active');
+                    if (activeBtn) activeBtn.click();
+                    else { var first = tabBar.querySelector('.tab-btn'); if (first) first.click(); }
+                }
+            }
+
+            function prepareForScreenshot() {
+                var state = {
+                    wasWide: document.body.classList.contains('wide-mode'),
+                    hiddenGroups: []
+                };
+                document.body.classList.remove('wide-mode');
+                state.wasDark = document.body.classList.contains('dark-mode');
+                document.body.classList.remove('dark-mode');
+                document.querySelectorAll('.word-group[data-tab-index]').forEach(function(g, i) {
+                    if (g.style.display === 'none') {
+                        state.hiddenGroups.push(i);
+                        g.style.display = '';
+                    }
+                });
+                state.hiddenStandaloneGroups = [];
+                document.querySelectorAll('.standalone-group[data-standalone-tab]').forEach(function(g, i) {
+                    if (g.style.display === 'none') {
+                        state.hiddenStandaloneGroups.push(i);
+                        g.style.display = '';
+                    }
+                });
+                document.querySelectorAll('.tab-bar-wrapper, .standalone-tab-bar, .search-bar, .fab-bar, .toggle-wide-btn').forEach(function(el) {
+                    el.dataset.prevDisplay = el.style.display || '';
+                    el.style.display = 'none';
+                });
+                document.querySelectorAll('.toggle-dark-btn').forEach(function(el) {
+                    el.dataset.prevDisplay = el.style.display || ''; el.style.display = 'none';
+                });
+                document.querySelectorAll('.reading-progress').forEach(function(el) { el.style.display = 'none'; });
+                document.querySelectorAll('.header-watermark').forEach(function(el) { el.style.display = 'none'; });
+                return state;
+            }
+
+            function restoreAfterScreenshot(state) {
+                if (state.wasWide) document.body.classList.add('wide-mode');
+                if (state.wasDark) document.body.classList.add('dark-mode');
+                var groups = document.querySelectorAll('.word-group[data-tab-index]');
+                state.hiddenGroups.forEach(function(i) {
+                    if (groups[i]) groups[i].style.display = 'none';
+                });
+                var standaloneGroups = document.querySelectorAll('.standalone-group[data-standalone-tab]');
+                if (state.hiddenStandaloneGroups) {
+                    state.hiddenStandaloneGroups.forEach(function(i) {
+                        if (standaloneGroups[i]) standaloneGroups[i].style.display = 'none';
+                    });
+                }
+                document.querySelectorAll('.tab-bar-wrapper, .standalone-tab-bar, .search-bar, .fab-bar, .toggle-wide-btn').forEach(function(el) {
+                    el.style.display = el.dataset.prevDisplay || '';
+                    delete el.dataset.prevDisplay;
+                });
+                document.querySelectorAll('.toggle-dark-btn').forEach(function(el) {
+                    el.style.display = el.dataset.prevDisplay || ''; delete el.dataset.prevDisplay;
+                });
+                document.querySelectorAll('.reading-progress').forEach(function(el) { el.style.display = ''; });
+                document.querySelectorAll('.header-watermark').forEach(function(el) { el.style.display = ''; });
+                initTabVisibility();
+                initCollapseVisibility();
+                initStandaloneTabVisibility();
+                var fabBar = document.querySelector('.fab-bar');
+                if (fabBar && window.scrollY > 300) fabBar.classList.add('visible');
+            }
+
+            // ===== 截图功能 =====
+
+            async function saveAsImage(e) {
+                const button = e.target.closest('.save-dropdown-item') || e.target;
+                const originalHTML = button.innerHTML;
+                var screenshotState = null;
+
+                try {
+                    button.textContent = '生成中...';
+                    button.disabled = true;
+                    window.scrollTo(0, 0);
+
+                    // 等待页面稳定
+                    await new Promise(resolve => setTimeout(resolve, 200));
+
+                    // 截图前准备：切回窄屏布局
+                    screenshotState = prepareForScreenshot();
+
+                    // 截图前隐藏按钮
+                    const buttons = document.querySelector('.save-buttons');
+                    buttons.style.visibility = 'hidden';
+
+                    // 再次等待确保按钮完全隐藏
+                    await new Promise(resolve => setTimeout(resolve, 100));
+
+                    const container = document.querySelector('.container');
+
+                    const canvas = await html2canvas(container, {
+                        backgroundColor: '#ffffff',
+                        scale: 1.5,
+                        useCORS: true,
+                        allowTaint: false,
+                        imageTimeout: 10000,
+                        removeContainer: false,
+                        foreignObjectRendering: false,
+                        logging: false,
+                        width: container.offsetWidth,
+                        height: container.offsetHeight,
+                        x: 0,
+                        y: 0,
+                        scrollX: 0,
+                        scrollY: 0,
+                        windowWidth: window.innerWidth,
+                        windowHeight: window.innerHeight
+                    });
+
+                    buttons.style.visibility = 'visible';
+                    restoreAfterScreenshot(screenshotState);
+
+                    const link = document.createElement('a');
+                    const now = new Date();
+                    const filename = `船舶低碳情报_热点新闻分析_${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}_${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}.png`;
+
+                    link.download = filename;
+                    link.href = canvas.toDataURL('image/png', 1.0);
+
+                    // 触发下载
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+
+                    button.textContent = '保存成功!';
+                    setTimeout(() => {
+                        button.innerHTML = originalHTML;
+                        button.disabled = false;
+                    }, 2000);
+
+                } catch (error) {
+                    const buttons = document.querySelector('.save-buttons');
+                    buttons.style.visibility = 'visible';
+                    if (screenshotState) { restoreAfterScreenshot(screenshotState); }
+                    button.textContent = '保存失败';
+                    setTimeout(() => {
+                        button.innerHTML = originalHTML;
+                        button.disabled = false;
+                    }, 2000);
+                }
+            }
+
+            async function saveAsMultipleImages(e) {
+                const button = e.target.closest('.save-dropdown-item') || e.target;
+                const originalHTML = button.innerHTML;
+                const container = document.querySelector('.container');
+                const scale = 1.5;
+                const maxHeight = 5000 / scale;
+                var screenshotState2 = null;
+
+                try {
+                    screenshotState2 = prepareForScreenshot();
+                    button.textContent = '分析中...';
+                    button.disabled = true;
+
+                    // 获取所有可能的分割元素
+                    const newsItems = Array.from(container.querySelectorAll('.news-item'));
+                    const wordGroups = Array.from(container.querySelectorAll('.word-group'));
+                    const newSection = container.querySelector('.new-section');
+                    const errorSection = container.querySelector('.error-section');
+                    const header = container.querySelector('.header');
+                    const footer = container.querySelector('.footer');
+
+                    // 计算元素位置和高度
+                    const containerRect = container.getBoundingClientRect();
+                    const elements = [];
+
+                    // 添加header作为必须包含的元素
+                    elements.push({
+                        type: 'header',
+                        element: header,
+                        top: 0,
+                        bottom: header.offsetHeight,
+                        height: header.offsetHeight
+                    });
+
+                    // 添加错误信息（如果存在）
+                    if (errorSection) {
+                        const rect = errorSection.getBoundingClientRect();
+                        elements.push({
+                            type: 'error',
+                            element: errorSection,
+                            top: rect.top - containerRect.top,
+                            bottom: rect.bottom - containerRect.top,
+                            height: rect.height
+                        });
+                    }
+
+                    // 按word-group分组处理news-item
+                    wordGroups.forEach(group => {
+                        const groupRect = group.getBoundingClientRect();
+                        const groupNewsItems = group.querySelectorAll('.news-item');
+
+                        // 添加word-group的header部分
+                        const wordHeader = group.querySelector('.word-header');
+                        if (wordHeader) {
+                            const headerRect = wordHeader.getBoundingClientRect();
+                            elements.push({
+                                type: 'word-header',
+                                element: wordHeader,
+                                parent: group,
+                                top: groupRect.top - containerRect.top,
+                                bottom: headerRect.bottom - containerRect.top,
+                                height: headerRect.height
+                            });
+                        }
+
+                        // 添加每个news-item
+                        groupNewsItems.forEach(item => {
+                            const rect = item.getBoundingClientRect();
+                            elements.push({
+                                type: 'news-item',
+                                element: item,
+                                parent: group,
+                                top: rect.top - containerRect.top,
+                                bottom: rect.bottom - containerRect.top,
+                                height: rect.height
+                            });
+                        });
+                    });
+
+                    // 添加新增新闻部分
+                    if (newSection) {
+                        const rect = newSection.getBoundingClientRect();
+                        elements.push({
+                            type: 'new-section',
+                            element: newSection,
+                            top: rect.top - containerRect.top,
+                            bottom: rect.bottom - containerRect.top,
+                            height: rect.height
+                        });
+                    }
+
+                    // 添加footer
+                    const footerRect = footer.getBoundingClientRect();
+                    elements.push({
+                        type: 'footer',
+                        element: footer,
+                        top: footerRect.top - containerRect.top,
+                        bottom: footerRect.bottom - containerRect.top,
+                        height: footer.offsetHeight
+                    });
+
+                    // 计算分割点
+                    const segments = [];
+                    let currentSegment = { start: 0, end: 0, height: 0, includeHeader: true };
+                    let headerHeight = header.offsetHeight;
+                    currentSegment.height = headerHeight;
+
+                    for (let i = 1; i < elements.length; i++) {
+                        const element = elements[i];
+                        const potentialHeight = element.bottom - currentSegment.start;
+
+                        // 检查是否需要创建新分段
+                        if (potentialHeight > maxHeight && currentSegment.height > headerHeight) {
+                            // 在前一个元素结束处分割
+                            currentSegment.end = elements[i - 1].bottom;
+                            segments.push(currentSegment);
+
+                            // 开始新分段
+                            currentSegment = {
+                                start: currentSegment.end,
+                                end: 0,
+                                height: element.bottom - currentSegment.end,
+                                includeHeader: false
+                            };
+                        } else {
+                            currentSegment.height = potentialHeight;
+                            currentSegment.end = element.bottom;
+                        }
+                    }
+
+                    // 添加最后一个分段
+                    if (currentSegment.height > 0) {
+                        currentSegment.end = container.offsetHeight;
+                        segments.push(currentSegment);
+                    }
+
+                    button.textContent = `生成中 (0/${segments.length})...`;
+
+                    // 隐藏保存按钮
+                    const buttons = document.querySelector('.save-buttons');
+                    buttons.style.visibility = 'hidden';
+
+                    // 为每个分段生成图片
+                    const images = [];
+                    for (let i = 0; i < segments.length; i++) {
+                        const segment = segments[i];
+                        button.textContent = `生成中 (${i + 1}/${segments.length})...`;
+
+                        // 创建临时容器用于截图
+                        const tempContainer = document.createElement('div');
+                        tempContainer.style.cssText = `
+                            position: absolute;
+                            left: -9999px;
+                            top: 0;
+                            width: ${container.offsetWidth}px;
+                            background: white;
+                        `;
+                        tempContainer.className = 'container';
+
+                        // 克隆容器内容
+                        const clonedContainer = container.cloneNode(true);
+
+                        // 移除克隆内容中的保存按钮
+                        const clonedButtons = clonedContainer.querySelector('.save-buttons');
+                        if (clonedButtons) {
+                            clonedButtons.style.display = 'none';
+                        }
+
+                        tempContainer.appendChild(clonedContainer);
+                        document.body.appendChild(tempContainer);
+
+                        // 等待DOM更新
+                        await new Promise(resolve => setTimeout(resolve, 100));
+
+                        // 使用html2canvas截取特定区域
+                        const canvas = await html2canvas(clonedContainer, {
+                            backgroundColor: '#ffffff',
+                            scale: scale,
+                            useCORS: true,
+                            allowTaint: false,
+                            imageTimeout: 10000,
+                            logging: false,
+                            width: container.offsetWidth,
+                            height: segment.end - segment.start,
+                            x: 0,
+                            y: segment.start,
+                            windowWidth: window.innerWidth,
+                            windowHeight: window.innerHeight
+                        });
+
+                        images.push(canvas.toDataURL('image/png', 1.0));
+
+                        // 清理临时容器
+                        document.body.removeChild(tempContainer);
+                    }
+
+                    // 恢复按钮显示
+                    buttons.style.visibility = 'visible';
+
+                    // 下载所有图片
+                    const now = new Date();
+                    const baseFilename = `船舶低碳情报_热点新闻分析_${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}_${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}`;
+
+                    for (let i = 0; i < images.length; i++) {
+                        const link = document.createElement('a');
+                        link.download = `${baseFilename}_part${i + 1}.png`;
+                        link.href = images[i];
+                        document.body.appendChild(link);
+                        link.click();
+                        document.body.removeChild(link);
+
+                        // 延迟一下避免浏览器阻止多个下载
+                        await new Promise(resolve => setTimeout(resolve, 100));
+                    }
+
+                    button.textContent = `已保存 ${segments.length} 张图片!`;
+                    restoreAfterScreenshot(screenshotState2);
+                    setTimeout(() => {
+                        button.innerHTML = originalHTML;
+                        button.disabled = false;
+                    }, 2000);
+
+                } catch (error) {
+                    console.error('分段保存失败:', error);
+                    const buttons = document.querySelector('.save-buttons');
+                    buttons.style.visibility = 'visible';
+                    if (screenshotState2) { restoreAfterScreenshot(screenshotState2); }
+                    button.textContent = '保存失败';
+                    setTimeout(() => {
+                        button.innerHTML = originalHTML;
+                        button.disabled = false;
+                    }, 2000);
+                }
+            }
+
+            function saveAsMarkdown() {
+                var lines = [];
+                var now = new Date();
+                var dateStr = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+                var timeStr = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+
+                // 标题
+                var headerTitle = document.querySelector('.header-title');
+                lines.push('# ' + (headerTitle ? headerTitle.textContent.trim() : '船舶低碳情报双周报'));
+                lines.push('');
+
+                // 报告元信息
+                var infoItems = document.querySelectorAll('.header-info .info-item');
+                if (infoItems.length) {
+                    infoItems.forEach(function(item) {
+                        var label = item.querySelector('.info-label');
+                        var value = item.querySelector('.info-value');
+                        if (label && value) {
+                            lines.push('- **' + label.textContent.trim() + '**: ' + value.textContent.trim());
+                        }
+                    });
+                    lines.push('');
+                }
+
+                // 提取 news-item 通用函数
+                function extractItem(item, idx) {
+                    var titleEl = item.querySelector('.news-title a');
+                    var titleText = '';
+                    var url = '';
+                    if (titleEl) {
+                        titleText = titleEl.textContent.trim();
+                        url = titleEl.href || '';
+                    } else {
+                        var titleDiv = item.querySelector('.news-title') || item.querySelector('.new-item-title');
+                        if (titleDiv) titleText = titleDiv.textContent.trim();
+                    }
+                    if (!titleText) return '';
+
+                    var meta = [];
+                    var rank = item.querySelector('.rank-num, .new-item-rank');
+                    if (rank && rank.textContent.trim() && rank.textContent.trim() !== '?') meta.push('#' + rank.textContent.trim());
+                    var source = item.querySelector('.source-name');
+                    if (source) meta.push(source.textContent.trim());
+                    var keyword = item.querySelector('.keyword-tag');
+                    if (keyword) meta.push(keyword.textContent.trim());
+                    var time = item.querySelector('.time-info');
+                    if (time) meta.push(time.textContent.trim());
+                    var count = item.querySelector('.count-info');
+                    if (count) meta.push(count.textContent.trim());
+
+                    var line = idx + '. ';
+                    if (url) {
+                        line += '[' + titleText.replace(/[[\]]/g, '') + '](' + url + ')';
+                    } else {
+                        line += titleText;
+                    }
+                    if (meta.length) line += '  `' + meta.join(' | ') + '`';
+                    return line;
+                }
+
+                // 热点关键词区
+                var wordGroups = document.querySelectorAll('.hotlist-section > .word-group');
+                if (wordGroups.length) {
+                    lines.push('## 热点新闻');
+                    lines.push('');
+                    wordGroups.forEach(function(group) {
+                        var wordName = group.querySelector('.word-name');
+                        var wordCount = group.querySelector('.word-count');
+                        if (wordName) {
+                            lines.push('### ' + wordName.textContent.trim() + (wordCount ? ' (' + wordCount.textContent.trim() + ')' : ''));
+                            lines.push('');
+                        }
+                        var items = group.querySelectorAll('.news-item');
+                        items.forEach(function(item, i) {
+                            var line = extractItem(item, i + 1);
+                            if (line) lines.push(line);
+                        });
+                        lines.push('');
+                    });
+                }
+
+                // 新增热点区
+                var newSection = document.querySelector('.new-section');
+                if (newSection) {
+                    var newTitle = newSection.querySelector('.new-section-title');
+                    lines.push('## ' + (newTitle ? newTitle.textContent.trim() : '本次新增热点'));
+                    lines.push('');
+                    var sourceGroups = newSection.querySelectorAll('.new-source-group');
+                    sourceGroups.forEach(function(sg) {
+                        var srcTitle = sg.querySelector('.new-source-title');
+                        if (srcTitle) {
+                            lines.push('### ' + srcTitle.textContent.trim());
+                            lines.push('');
+                        }
+                        var items = sg.querySelectorAll('.new-item');
+                        items.forEach(function(item, i) {
+                            var line = extractItem(item, i + 1);
+                            if (line) lines.push(line);
+                        });
+                        lines.push('');
+                    });
+                }
+
+                // RSS 订阅更新区
+                var rssSection = document.querySelector('.rss-section');
+                if (rssSection) {
+                    var rssSectionTitle = rssSection.querySelector('.rss-section-title');
+                    lines.push('## ' + (rssSectionTitle ? rssSectionTitle.textContent.trim() : 'RSS 订阅更新'));
+                    lines.push('');
+                    var feedGroups = rssSection.querySelectorAll('.feed-group');
+                    feedGroups.forEach(function(group) {
+                        var feedName = group.querySelector('.feed-name');
+                        var feedCount = group.querySelector('.feed-count');
+                        if (feedName) {
+                            lines.push('### ' + feedName.textContent.trim() + (feedCount ? ' (' + feedCount.textContent.trim() + ')' : ''));
+                            lines.push('');
+                        }
+                        var items = group.querySelectorAll('.rss-item');
+                        items.forEach(function(item, i) {
+                            var titleEl = item.querySelector('.rss-title a');
+                            var titleText = titleEl ? titleEl.textContent.trim() : '';
+                            var url = titleEl ? (titleEl.href || '') : '';
+                            if (!titleText) return;
+                            var meta = [];
+                            var time = item.querySelector('.rss-time');
+                            if (time) meta.push(time.textContent.trim());
+                            var author = item.querySelector('.rss-author');
+                            if (author) meta.push(author.textContent.trim());
+                            var line = (i + 1) + '. ';
+                            if (url) { line += '[' + titleText.replace(/[\[\]]/g, '') + '](' + url + ')'; }
+                            else { line += titleText; }
+                            if (meta.length) line += '  `' + meta.join(' | ') + '`';
+                            lines.push(line);
+                        });
+                        lines.push('');
+                    });
+                }
+
+                // AI 热点分析区
+                var aiSection = document.querySelector('.ai-section');
+                if (aiSection) {
+                    var aiError = aiSection.querySelector('.ai-error') || aiSection.querySelector('.ai-warning');
+                    var aiInfo = aiSection.querySelector('.ai-info');
+                    if (aiError) {
+                        lines.push('## AI 分析');
+                        lines.push('');
+                        lines.push('> ' + aiError.textContent.trim());
+                        lines.push('');
+                    } else if (aiInfo) {
+                        // 跳过 info 提示（如"跳过"）
+                    } else {
+                        var aiTitle = aiSection.querySelector('.ai-section-title');
+                        lines.push('## ' + (aiTitle ? aiTitle.textContent.trim() : 'AI 热点分析'));
+                        lines.push('');
+                        var aiBlocks = aiSection.querySelectorAll('.ai-block');
+                        aiBlocks.forEach(function(block) {
+                            var blockTitle = block.querySelector('.ai-block-title');
+                            var blockContent = block.querySelector('.ai-block-content');
+                            if (blockTitle) {
+                                lines.push('### ' + blockTitle.textContent.trim());
+                                lines.push('');
+                            }
+                            if (blockContent) {
+                                lines.push(blockContent.textContent.trim());
+                                lines.push('');
+                            }
+                        });
+                    }
+                }
+
+                // 独立展示区（热榜平台 + RSS）
+                var standaloneSection = document.querySelector('.standalone-section');
+                if (standaloneSection) {
+                    var standaloneTitle = standaloneSection.querySelector('.standalone-section-title');
+                    lines.push('## ' + (standaloneTitle ? standaloneTitle.textContent.trim() : '独立展示区'));
+                    lines.push('');
+                    var groups = standaloneSection.querySelectorAll('.standalone-group');
+                    groups.forEach(function(group) {
+                        var name = group.querySelector('.standalone-name');
+                        var cnt = group.querySelector('.standalone-count');
+                        if (name) {
+                            lines.push('### ' + name.textContent.trim() + (cnt ? ' (' + cnt.textContent.trim() + ')' : ''));
+                            lines.push('');
+                        }
+                        var items = group.querySelectorAll('.news-item');
+                        items.forEach(function(item, i) {
+                            var line = extractItem(item, i + 1);
+                            if (line) lines.push(line);
+                        });
+                        lines.push('');
+                    });
+                }
+
+                // 错误区
+                var errorSection = document.querySelector('.error-section');
+                if (errorSection) {
+                    var errorItems = errorSection.querySelectorAll('.error-item');
+                    if (errorItems.length) {
+                        lines.push('## 抓取异常');
+                        lines.push('');
+                        errorItems.forEach(function(item) {
+                            lines.push('- ' + item.textContent.trim());
+                        });
+                        lines.push('');
+                    }
+                }
+
+                // 页脚
+                lines.push('---');
+                lines.push('*Generated by 船舶低碳情报双周报 · 基于 TrendRadar*');
+
+                // 下载
+                var md = lines.join('\n');
+                var blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+                var link = document.createElement('a');
+                var filename = '船舶低碳情报_' + dateStr + '_' + timeStr.replace(':', '') + '.md';
+                link.download = filename;
+                link.href = URL.createObjectURL(blob);
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(link.href);
+            }
+
+            document.addEventListener('DOMContentLoaded', function() {
+                window.scrollTo(0, 0);
+
+                // 自动检测宽屏模式
+                var savedMode = null;
+                try { savedMode = localStorage.getItem('trendradar-wide-mode'); } catch(e) {}
+                if (savedMode === '1' || (savedMode === null && window.innerWidth > 768)) {
+                    document.body.classList.add('wide-mode');
+                    var btn = document.querySelector('.toggle-wide-btn');
+                    if (btn) btn.textContent = '⊡';
+                }
+
+                // 暗色模式恢复
+                var savedDark = null;
+                try { savedDark = localStorage.getItem('trendradar-dark-mode'); } catch(e) {}
+                if (savedDark === '1') {
+                    document.body.classList.add('dark-mode');
+                    var darkBtn = document.querySelector('.toggle-dark-btn');
+                    if (darkBtn) darkBtn.textContent = '☀';
+                }
+
+                // 启用搜索栏
+                var searchBar = document.querySelector('.search-bar');
+                if (searchBar) searchBar.style.display = 'block';
+
+                // 初始化增强功能
+                initTabs();
+                initBackToTop();
+                initCollapse();
+                initStandaloneTabs();
+
+                // 键盘快捷键
+                document.addEventListener('keydown', function(e) {
+                    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+                    var helpBtn = document.querySelector('.fab-help');
+                    switch(e.key) {
+                        case '?':
+                            if (helpBtn) {
+                                helpBtn.classList.toggle('show-tip');
+                                var fabBar = document.querySelector('.fab-bar');
+                                if (fabBar) fabBar.classList.add('visible');
+                            }
+                            break;
+                        case 'Escape':
+                            if (helpBtn) helpBtn.classList.remove('show-tip');
+                            break;
+                        case 'w': case 'W': toggleWideMode(); break;
+                        case 'd': case 'D': toggleDarkMode(); break;
+                        case '/': e.preventDefault(); var si = document.querySelector('.search-input'); if (si) si.focus(); break;
+                    }
+                });
+
+                // 阅读进度条
+                var progressBar = document.querySelector('.reading-progress');
+                if (progressBar) {
+                    var progressTicking = false;
+                    window.addEventListener('scroll', function() {
+                        if (!progressTicking) {
+                            requestAnimationFrame(function() {
+                                var h = document.documentElement.scrollHeight - window.innerHeight;
+                                progressBar.style.width = (h > 0 ? (window.scrollY / h * 100) : 0) + '%';
+                                progressTicking = false;
+                            });
+                            progressTicking = true;
+                        }
+                    });
+                }
+
+                // 一键复制：hover 时数字变复制图标
+                var copySvg = '<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M5 11H3.5A1.5 1.5 0 012 9.5v-7A1.5 1.5 0 013.5 1h7A1.5 1.5 0 0112 2.5V5"/></svg>';
+                var checkSvg = '<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="#22c55e" stroke-width="2"><path d="M3 8.5l3.5 3.5 7-7"/></svg>';
+                document.querySelectorAll('.news-item .news-number').forEach(function(numEl) {
+                    var item = numEl.closest('.news-item');
+                    var titleEl = item ? item.querySelector('.news-title a') : null;
+                    if (!titleEl) return;
+                    var numText = numEl.textContent.trim();
+                    numEl.innerHTML = '<span class="num-text">' + numText + '</span><span class="copy-icon">' + copySvg + '</span>';
+                    numEl.title = '点击复制标题和链接';
+                    numEl.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        var text = titleEl.textContent.trim() + ' ' + titleEl.href;
+                        function onCopySuccess() {
+                            numEl.classList.add('copied');
+                            numEl.querySelector('.copy-icon').innerHTML = checkSvg;
+                            setTimeout(function() {
+                                numEl.classList.remove('copied');
+                                numEl.querySelector('.copy-icon').innerHTML = copySvg;
+                            }, 1500);
+                        }
+                        function fallbackCopy(str, cb) {
+                            var ta = document.createElement('textarea');
+                            ta.value = str; ta.style.position = 'fixed'; ta.style.opacity = '0';
+                            document.body.appendChild(ta); ta.select();
+                            try { document.execCommand('copy'); cb(); } catch(ex) {}
+                            document.body.removeChild(ta);
+                        }
+                        if (navigator.clipboard && navigator.clipboard.writeText) {
+                            navigator.clipboard.writeText(text).then(onCopySuccess).catch(function() {
+                                fallbackCopy(text, onCopySuccess);
+                            });
+                        } else {
+                            fallbackCopy(text, onCopySuccess);
+                        }
+                    });
+                });
+
+
+
+                // Header watermark 鼠标跟随揭示
+                (function() {
+                    var header = document.querySelector('.header');
+                    var watermark = document.querySelector('.header-watermark');
+                    if (!header || !watermark) return;
+
+                    var radius = 100;
+
+                    header.addEventListener('mousemove', function(e) {
+                        var rect = watermark.getBoundingClientRect();
+                        var x = e.clientX - rect.left;
+                        var y = e.clientY - rect.top;
+                        var maskVal = 'radial-gradient(circle ' + radius + 'px at ' + x + 'px ' + y + 'px, rgba(0,0,0,1) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0) 100%)';
+                        watermark.style.webkitMaskImage = maskVal;
+                        watermark.style.maskImage = maskVal;
+                        watermark.style.color = 'rgba(255, 255, 255, 0.25)';
+                    });
+
+                    header.addEventListener('mouseleave', function() {
+                        watermark.style.webkitMaskImage = 'radial-gradient(circle 0px at 50% 50%, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%)';
+                        watermark.style.maskImage = 'radial-gradient(circle 0px at 50% 50%, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%)';
+                        watermark.style.color = 'rgba(255, 255, 255, 0.15)';
+                    });
+                })();
+            });
+            /* ★补丁K：AI 正文 ↔ RSS 条目「交叉引用」
+               ---------------------------------------------------------------
+               ① AI 正文里的引用徽标（如 #12）点一下就滚到下方第 12 条 RSS 并闪烁；
+               ② 编号在本期报告里不存在的，标灰划掉并在控制台告警（AI 误引）；
+               ③ 被引用的条目上显示「↩ 被引用 N 处」，点它跳回正文第一处；
+               ④ AI 漏标的，用「英文专名 + 中英同义词簇」保守地自动补引用 ——
+                  补上的徽标是虚线样式，悬停会写明是自动匹配、仅供参考。
+               ⑤ 本段只在页面加载后加装饰，不改动任何既有 DOM 结构。 */
+            (function () {
+                var SYN = [
+                    ['氨', '氨燃料', '氨动力', 'ammonia'],
+                    ['甲醇', '绿色甲醇', 'methanol', 'e-methanol'],
+                    ['氢', '氢燃料', '氢能', 'hydrogen'],
+                    ['液化天然气', 'lng', 'lbm', '生物甲烷', 'biomethane', 'methane'],
+                    ['液化石油气', 'lpg'],
+                    ['乙醇', '燃料乙醇', '生物乙醇', 'ethanol', 'bioethanol', 'bio-ethanol', 'e-ethanol'],
+                    ['生物燃料', '生物柴油', 'biofuel', 'biodiesel', 'hvo'],
+                    ['电池', '纯电动', '混合动力', 'battery', 'hybrid', 'electric'],
+                    ['燃料电池', 'fuel cell'],
+                    ['岸电', 'shore power', 'cold ironing'],
+                    ['风帆', '风助推进', '转子帆', '风能', 'wind-assisted', 'rotor sail', 'flettner', 'wind'],
+                    ['碳捕集', 'ccs', 'ccus', 'carbon capture'],
+                    ['核动力', '核能', 'nuclear', 'smr'],
+                    ['加注', '燃料加注', 'bunkering'],
+                    ['双燃料', 'dual-fuel'],
+                    ['船级社', 'classnk', 'dnv', 'bureau veritas', 'lloyd', 'abs'],
+                    ['国际海事组织', 'imo', 'marpol', 'mepc'],
+                    ['欧盟碳市场', 'eu ets', 'ets'],
+                    ['能效', 'eedi', 'eexi', 'cii', 'energy efficiency'],
+                    ['脱碳', '净零', '减排', '碳排放', 'greenhouse', 'decarbonisation',
+                     'decarbonization', 'net-zero', 'net zero'],
+                    ['散货船', 'bulker', 'bulkers', 'bulk carrier', 'bulk', 'dry cargo', 'dry bulk'],
+                    ['集装箱船', 'container'],
+                    ['油轮', 'tanker'],
+                    ['滚装船', 'ro-ro', 'roro'],
+                    ['邮轮', 'cruise'],
+                    ['海上风电', 'offshore wind']
+                ];
+                var STOP = { the: 1, and: 1, for: 1, with: 1, its: 1, new: 1, first: 1,
+                             world: 1, ship: 1, ships: 1, vessel: 1, vessels: 1,
+                             marine: 1, maritime: 1, fuel: 1, fuels: 1, energy: 1,
+                             power: 1, green: 1, low: 1, carbon: 1, port: 1, ports: 1,
+                             sea: 1, says: 1, will: 1, has: 1, have: 1, from: 1,
+                             that: 1, this: 1, into: 1, over: 1, more: 1, than: 1,
+                             global: 1, market: 1, project: 1, group: 1, ltd: 1,
+                             one: 1, two: 1, three: 1, all: 1, can: 1, may: 1,
+                             are: 1, was: 1, were: 1, been: 1, not: 1, but: 1,
+                             mid: 1, day: 1, week: 1, year: 1, next: 1, last: 1 };
+
+                function low(s) { return (s || '').toLowerCase(); }
+
+                function toks(s) {
+                    var out = {}, m;
+                    /* 注意：连字符要当分隔符用 —— 标题里大量出现 ammonia-powered /
+                       dual-fuel / wind-assisted 这类连字符词，若把整串当一个 token，
+                       「ammonia」就永远匹配不到了。 */
+                    var re = /[A-Za-z][A-Za-z0-9'’.]*/g;
+                    while ((m = re.exec(s || '')) !== null) {
+                        var w = m[0].replace(/^[.'’]+|[.'’]+$/g, '').toLowerCase();
+                        if (w.length >= 3) { out[w] = 1; }
+                    }
+                    return out;
+                }
+
+                function hasTerm(text, set, term) {
+                    if (!term) { return false; }
+                    term = term.toLowerCase();
+                    if (/^[a-z0-9]+$/.test(term)) { return !!set[term]; }
+                    return text.indexOf(term) !== -1;
+                }
+
+                function scrollToEl(el) {
+                    if (!el) { return; }
+                    if (typeof el.scrollIntoView === 'function') {
+                        try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+                        catch (e) { }
+                        try { el.scrollIntoView(true); return; } catch (e) { }
+                    }
+                    /* 兜底：不支持 scrollIntoView 的环境按坐标滚 */
+                    try {
+                        var y = el.getBoundingClientRect().top
+                              + (window.pageYOffset || document.documentElement.scrollTop || 0) - 120;
+                        window.scrollTo(0, y);
+                    } catch (e) { }
+                }
+
+                function flash(el) {
+                    if (!el) { return; }
+                    scrollToEl(el);
+                    el.classList.remove('cite-flash');
+                    void el.offsetWidth;
+                    el.classList.add('cite-flash');
+                    window.setTimeout(function () { el.classList.remove('cite-flash'); }, 2600);
+                }
+
+                function run() {
+                    var ai = document.querySelector('.ai-section');
+                    var list = [].slice.call(document.querySelectorAll('.rss-item[id^="rss-"]'));
+                    if (!ai || !list.length) { return; }
+
+                    /* ---- ① 已有引用：可跳转 / 越界标灰 ---- */
+                    var refs = [].slice.call(ai.querySelectorAll('a.cite-ref'));
+                    var byTarget = {};
+                    refs.forEach(function (a) {
+                        var id = a.getAttribute('data-target') || '';
+                        var el = id ? document.getElementById(id) : null;
+                        if (!el) {
+                            a.classList.add('cite-dead');
+                            a.setAttribute('title', '本期没有编号 #' + (a.getAttribute('data-n') || '?')
+                                                  + ' 的条目（AI 误引或编号已过期）');
+                            if (window.console && console.warn) {
+                                console.warn('[补丁K] 引用越界：' + (a.textContent || '') + ' → 找不到 #' + id);
+                            }
+                            return;
+                        }
+                        a.setAttribute('title', '定位到下方第 '
+                            + (el.getAttribute('data-cite') || '?') + ' 条 RSS');
+                        (byTarget[id] = byTarget[id] || []).push(a);
+                        a.addEventListener('click', function (ev) {
+                            ev.preventDefault();
+                            flash(el);
+                            try { history.replaceState(null, '', '#' + id); } catch (e) {}
+                        });
+                    });
+
+                    /* ---- ③ 反向索引：被引用 N 处 ---- */
+                    Object.keys(byTarget).forEach(function (id) {
+                        var el = document.getElementById(id);
+                        var meta = el ? el.querySelector('.rss-meta') : null;
+                        if (!meta) { return; }
+                        var n = byTarget[id].length;
+                        var sp = document.createElement('span');
+                        sp.className = 'rss-cited';
+                        sp.textContent = '↩ 被引用 ' + n + ' 处';
+                        sp.setAttribute('title', '点击回到 AI 正文里引用它的位置');
+                        sp.addEventListener('click', function () { flash(byTarget[id][0]); });
+                        meta.appendChild(sp);
+                    });
+
+                    /* ---- ④ 自动兜底：专名 + 同义词保守匹配 ---- */
+                    var corpus = list.map(function (el) {
+                        var t = el.querySelector('.rss-title');
+                        var s = t ? t.textContent : el.textContent;
+                        return { el: el, low: low(s), toks: toks(s) };
+                    });
+                    var N = corpus.length;
+                    var df = {};
+                    corpus.forEach(function (c) {
+                        Object.keys(c.toks).forEach(function (w) { df[w] = (df[w] || 0) + 1; });
+                    });
+                    function idf(w) { var d = df[w] || 0; return d ? Math.log(1 + N / d) : 0; }
+
+                    /* 同义词簇的「辨别力权重」：命中条目越少、越能区分，权重越高。
+                       这样「氨 + 散货船」两条同义线索同时命中时，能准确落到
+                       氨动力散货船的条目上，而不是所有含 ammonia 的条目。 */
+                    var gw = SYN.map(function (g) {
+                        var hit = 0;
+                        corpus.forEach(function (c) {
+                            for (var i = 0; i < g.length; i++) {
+                                if (hasTerm(c.low, c.toks, g[i])) { hit++; return; }
+                            }
+                        });
+                        return hit ? Math.log(1 + N / hit) : 0;
+                    });
+
+                    var blocks = [].slice.call(ai.querySelectorAll('.ai-md-text, .ai-md-p'));
+                    blocks.forEach(function (b) {
+                        if (b.querySelector('a.cite-ref')) { return; }
+                        var raw = b.textContent || '';
+                        if (raw.replace(/\s/g, '').length < 8) { return; }
+                        var btxt = low(raw);
+                        var bset = toks(raw);
+
+                        var active = [];
+                        SYN.forEach(function (g, gi) {
+                            for (var i = 0; i < g.length; i++) {
+                                if (hasTerm(btxt, bset, g[i])) { active.push(gi); return; }
+                            }
+                        });
+                        if (!active.length) { return; }
+
+                        var scored = [];
+                        corpus.forEach(function (c, idx) {
+                            var sc = 0, rare = 0, hit = 0, syn = 0, mx = 0;
+                            Object.keys(bset).forEach(function (w) {
+                                if (STOP[w] || !c.toks[w]) { return; }
+                                sc += idf(w);
+                                if ((df[w] || 0) <= 2) { rare++; }
+                            });
+                            active.forEach(function (gi) {
+                                var g = SYN[gi];
+                                for (var j = 0; j < g.length; j++) {
+                                    if (hasTerm(c.low, c.toks, g[j])) {
+                                        hit++;
+                                        syn += gw[gi];
+                                        if (gw[gi] > mx) { mx = gw[gi]; }
+                                        break;
+                                    }
+                                }
+                            });
+                            /* 保守口径，宁可漏不可滥：
+                               路线 A —— 命中了一个只出现在 ≤2 条里的「专名」
+                                         （公司名 / 船型代号 / 项目名），最可靠；
+                               路线 B —— 两条以上同义线索同时命中，且其中至少一条是
+                                         高辨别力的（如「散货船」只命中 4 条），
+                                         总分也要够。两条都不满足就宁可不标。 */
+                            var okA = (rare >= 1 && sc >= 1.2);
+                            var okB = (hit >= 2 && syn >= 5.0 && mx >= 2.8);
+                            if (okA || okB) {
+                                scored.push({ i: idx, s: sc + syn });
+                            }
+                        });
+                        if (!scored.length) { return; }
+                        scored.sort(function (x, y) { return y.s - x.s; });
+
+                        var keep = [scored[0]];
+                        if (scored[1] && scored[0].s >= 3.0 && scored[1].s >= scored[0].s * 0.7) {
+                            keep.push(scored[1]);
+                        }
+                        keep.forEach(function (k) {
+                            var el = corpus[k.i].el;
+                            var a = document.createElement('a');
+                            a.className = 'cite-ref cite-auto';
+                            a.setAttribute('href', '#' + el.id);
+                            a.setAttribute('data-target', el.id);
+                            a.setAttribute('data-n', String(el.getAttribute('data-cite') || ''));
+                            a.setAttribute('title', '自动匹配：AI 未标注，按专名 / 同义词推断，仅供参考');
+                            a.textContent = '#' + (el.getAttribute('data-cite') || '');
+                            a.addEventListener('click', function (ev) { ev.preventDefault(); flash(el); });
+                            b.appendChild(a);
+                        });
+                    });
+                }
+
+                if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', run);
+                } else {
+                    run();
+                }
+            })();
+        </script>
+    <!--TRACK:START-->
+<div class="track-wrap">
+<details class="track-box" open>
+<summary><span class="tk-eyebrow">附录</span><span class="tk-h">跨期跟踪</span><span class="tk-sub">对照上期（12-13）的 13 项：1 项有下文，12 项本期未见后续</span><a class="tk-arch" href="../index.html">过刊库 ↗</a></summary>
+<div class="tk-chips"><span class="tk-chip c-progress"><i></i><b>1</b>有新进展</span><span class="tk-chip c-watching"><i></i><b>12</b>未见后续</span><span class="tk-chip c-closed"><i></i><b>6</b>停止跟踪</span><span class="tk-chip c-new"><i></i><b>3</b>本期新增</span></div>
+<ul class="tk-list">
+<li class="tk-row"><span class="tk-rail"><i class="tk-dot d-progress"></i></span><div class="tk-body"><div class="tk-line1"><span class="tk-tag t-progress">有新进展</span><a class="tk-name" href="https://news.google.com/rss/articles/CBMiswFBVV95cUxPbEtLUDAyd0tJX3hNYVVnN3hJOGZxVXZUVWR6ZkVNbk5sdEp2TU0xWVpxZ0p5V0ZsUThUcU93U3V4N3R1UEtwNUZtWGlLZFBKeEFael9uSHZyWmV5eC14YWZNMUtiNXRNN3ZMYnRRbmtReDA1RVZGeE1CUjNaM1pxclotbnlXOG1XVzhHS0ZIREx3Q3cyUWcyMHlzdVJtUnJEeFFYZ0ZuMmRRUGo0czVNMVo5QQ?oc=5" target="_blank" rel="noopener">IMO Delays Global Shipping Emissions Agreement Until 2027 as Net-Zero Talks S…</a></div><div class="tk-line2"><span class="tk-from">12-13 · 计划/订单</span><span class="tk-ar">→</span><span class="tk-to">仍在计划/订单阶段</span><span class="tk-meta">依据 <a class="tk-ref" href="#rss-14">#14</a></span></div></div></li>
+<li class="tk-row"><span class="tk-rail"><i class="tk-dot d-watching"></i></span><div class="tk-body"><div class="tk-line1"><span class="tk-tag t-watching">未见后续</span><a class="tk-name" href="https://news.google.com/rss/articles/CBMiugFBVV95cUxNTzUyMUpuM1BoRVZHMURnNkptZ21uZVVGMHVNdjR0dFRRZ0hCZENna3lLMzF1MmpVZ18wamJvTDVySjczV3BfUktGd0ZEZG5Mal9hc3JCR0N1dzRqVk5uaGlja2hvM0kxLXVveVJsTmw2YXFKV29QZThIdXJiYmNVSk1nYW43cnZVNVZaNHI0eEZ4dEg4TjhjUWRwaGQteW15NUJUbXRsRGo0X29PZzI5OUgwenAwVkh1TGc?oc=5" target="_blank" rel="noopener">MPA and USGBC Sign MOU to Explore US Ethanol as Marine Fuel - Data Portuaria</a></div><div class="tk-line2"><span class="tk-from">12-13 · 计划/订单</span><span class="tk-ar">—</span><span class="tk-to dim">本期没有相关报道</span><span class="tk-meta">已跟踪 1 期 · <a class="tk-ref" href="2026-12-13.html#rss-52" title="跳到过刊里那一条">过刊 #52</a></span></div></div></li>
+<li class="tk-row"><span class="tk-rail"><i class="tk-dot d-watching"></i></span><div class="tk-body"><div class="tk-line1"><span class="tk-tag t-watching">未见后续</span><a class="tk-name" href="https://www.hellenicshippingnews.com/alternative-fuel-vessel-orders-hit-two-year-high-in-november-dnv/" target="_blank" rel="noopener">Alternative fuel vessel orders hit two-year high in November – DNV</a></div><div class="tk-line2"><span class="tk-from">12-04 · 计划/订单</span><span class="tk-ar">—</span><span class="tk-to dim">本期没有相关报道</span><span class="tk-meta">已跟踪 1 期 · <a class="tk-ref" href="2026-12-04.html#rss-50" title="跳到过刊里那一条">过刊 #50</a></span></div></div></li>
+<li class="tk-row"><span class="tk-rail"><i class="tk-dot d-new"></i></span><div class="tk-body"><div class="tk-line1"><span class="tk-tag t-new">新增观察</span><a class="tk-name" href="https://gcaptain.com/cma-cgm-unveils-1-billion-plan-to-expand-pier-300-at-port-of-los-angeles/" target="_blank" rel="noopener">CMA CGM Unveils $1 Billion Plan to Expand Pier 300 at Port of Los Angeles</a></div><div class="tk-line2"><span class="tk-from">本期 · 计划/订单</span><span class="tk-ar">—</span><span class="tk-to dim">进入观察池</span><span class="tk-meta"><a class="tk-ref" href="#rss-19">#19</a></span></div></div></li>
+<li class="tk-row"><span class="tk-rail"><i class="tk-dot d-new"></i></span><div class="tk-body"><div class="tk-line1"><span class="tk-tag t-new">新增观察</span><a class="tk-name" href="https://www.manifoldtimes.com/news/peterson-energies-secures-bunkering-contract-for-oranjewind-offshore-wind-farm/" target="_blank" rel="noopener">Peterson Energies secures bunkering contract for OranjeWind offshore wind farm</a></div><div class="tk-line2"><span class="tk-from">本期 · 计划/订单</span><span class="tk-ar">—</span><span class="tk-to dim">进入观察池</span><span class="tk-meta"><a class="tk-ref" href="#rss-8">#8</a></span></div></div></li>
+<li class="tk-row"><span class="tk-rail"><i class="tk-dot d-new"></i></span><div class="tk-body"><div class="tk-line1"><span class="tk-tag t-new">新增观察</span><a class="tk-name" href="https://ship.energy/energy/peterson-energies-awarded-contract-to-provide-bunkering-services-for-oranjewind-sov/" target="_blank" rel="noopener">Peterson Energies awarded contract to provide bunkering services for OranjeWi…</a></div><div class="tk-line2"><span class="tk-from">本期 · 计划/订单</span><span class="tk-ar">—</span><span class="tk-to dim">进入观察池</span><span class="tk-meta"><a class="tk-ref" href="#rss-10">#10</a></span></div></div></li>
+</ul>
+<div class="tk-note">「未见后续」只表示本期没抓到相关报道，不等于事情没进展。状态按条目措辞判定：计划 / 订单 → 试验 / 试航 → 交付 / 营运，法规类走「规则落地」。连续 2 期没有相关报道的事项会自动停止跟踪（只停展示，记录仍在台账）。点编号可跳到下方对应 RSS 原文。</div>
+</details>
+</div>
+<!--TRACK:END-->
+</body>
+    </html>
+    
